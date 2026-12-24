@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Unslouch.Pages.HistoryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Unslouch.Controls"
+    xmlns:local="using:Unslouch.Pages">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <StackPanel>
+                <TextBlock
+                    x:Name="PageTitle"
+                    AutomationProperties.HeadingLevel="Level1"
+                    Style="{ThemeResource TitleTextBlockStyle}"
+                    Text="History" />
+                <TextBlock Style="{StaticResource QuietTextStyle}" Text="Made-up demo data" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="PreviousDayButton"
+                    VerticalAlignment="Stretch"
+                    AutomationProperties.Name="Previous day"
+                    Click="PreviousDayButton_Click">
+                    <FontIcon FontSize="16" Glyph="&#xE76B;" />
+                </Button>
+                <CalendarDatePicker
+                    x:Name="DayPicker"
+                    AutomationProperties.Name="Day"
+                    DateChanged="DayPicker_DateChanged" />
+                <Button
+                    x:Name="NextDayButton"
+                    VerticalAlignment="Stretch"
+                    AutomationProperties.Name="Next day"
+                    Click="NextDayButton_Click">
+                    <FontIcon FontSize="16" Glyph="&#xE76C;" />
+                </Button>
+            </StackPanel>
+
+            <TextBlock
+                x:Name="EmptyText"
+                Style="{StaticResource QuietTextStyle}"
+                Text="Nothing was recorded on this day." />
+
+            <StackPanel x:Name="DayDetails" Spacing="16">
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="12">
+                        <StackPanel>
+                            <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Day timeline" />
+                            <TextBlock x:Name="SummaryText" Style="{StaticResource QuietTextStyle}" />
+                        </StackPanel>
+                        <controls:DayTimeline x:Name="DayBar" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel Spacing="12">
+                        <StackPanel>
+                            <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Time by posture" />
+                            <TextBlock
+                                Style="{StaticResource QuietTextStyle}"
+                                Text="Two can happen at once, so these can add up to more than 100%" />
+                        </StackPanel>
+                        <ItemsControl x:Name="PostureList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="local:PostureRow">
+                                    <Grid Padding="0,6" ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <FontIcon
+                                            VerticalAlignment="Center"
+                                            FontSize="20"
+                                            Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                            Glyph="&#xE73E;"
+                                            Visibility="{x:Bind IsGood}" />
+                                        <FontIcon
+                                            VerticalAlignment="Center"
+                                            FontSize="20"
+                                            Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                            Glyph="&#xE7BA;"
+                                            Visibility="{x:Bind IsBad}" />
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            Text="{x:Bind Name}"
+                                            TextWrapping="Wrap" />
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock HorizontalAlignment="Right" Text="{x:Bind Time}" />
+                                            <TextBlock
+                                                HorizontalAlignment="Right"
+                                                Style="{StaticResource QuietTextStyle}"
+                                                Text="{x:Bind Share}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -22,15 +22,20 @@ public record PostureReading(IReadOnlyList<Posture> Active, TimeSpan Duration)
         {
             return "Sitting well";
         }
-        string text = string.Join(", ", Active.Select(posture => posture switch
-        {
-            Posture.ForwardHead => "head forward",
-            Posture.ForwardTorsoLean => "leaning in",
-            Posture.SlouchingDown => "slouching down",
-            Posture.LateralLean => "leaning sideways",
-            Posture.ShoulderAsymmetry => "uneven shoulders",
-            _ => posture.ToString(),
-        }));
+        string text = string.Join(", ", Active.Select(posture => posture.Name().ToLowerInvariant()));
         return char.ToUpper(text[0]) + text[1..];
     }
+}
+
+public static class PostureNames
+{
+    public static string Name(this Posture posture) => posture switch
+    {
+        Posture.ForwardHead => "Head forward",
+        Posture.ForwardTorsoLean => "Leaning in",
+        Posture.SlouchingDown => "Slouching down",
+        Posture.LateralLean => "Leaning sideways",
+        Posture.ShoulderAsymmetry => "Uneven shoulders",
+        _ => posture.ToString(),
+    };
 }

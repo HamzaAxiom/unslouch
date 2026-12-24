@@ -38,9 +38,9 @@ public sealed partial class NowPage : Page
         NeutralButton.IsEnabled = !_source.IsPaused;
 
         DaySummary today = App.History.Summarize(DateOnly.FromDateTime(DateTime.Now));
-        GoodTimeText.Text = FormatDuration(today.SittingWell);
+        GoodTimeText.Text = TimeText.Duration(today.SittingWell);
         GoodShareText.Text = today.Tracked > TimeSpan.Zero
-            ? $"{today.SittingWell / today.Tracked:P0} of {FormatDuration(today.Tracked)}"
+            ? $"{today.SittingWell / today.Tracked:P0} of {TimeText.Duration(today.Tracked)}"
             : "Nothing recorded yet";
         RemindersText.Text = today.Reminders.ToString();
         NotSavingMessage.IsOpen = !App.History.IsSaving;
@@ -55,7 +55,7 @@ public sealed partial class NowPage : Page
         bool good = reading.Active.Count == 0;
         Show(
             reading.Describe(),
-            $"Held for {FormatDuration(reading.Duration)}",
+            $"Held for {TimeText.Duration(reading.Duration)}",
             good ? GoodIcon : WarningIcon);
     }
 
@@ -87,11 +87,4 @@ public sealed partial class NowPage : Page
             _source.Pause();
         }
     }
-
-    private static string FormatDuration(TimeSpan time) => time switch
-    {
-        { TotalMinutes: < 1 } => $"{time.Seconds} s",
-        { TotalHours: < 1 } => $"{time.Minutes} min {time.Seconds} s",
-        _ => $"{(int)time.TotalHours} h {time.Minutes} min",
-    };
 }

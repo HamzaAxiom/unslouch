@@ -34,6 +34,10 @@ public sealed partial class MainWindow : Window
         {
             PageFrame.Navigate(typeof(NowPage));
         }
+        else if (name == "History")
+        {
+            PageFrame.Navigate(typeof(HistoryPage));
+        }
         else if (name == "Reminders")
         {
             PageFrame.Navigate(typeof(RemindersPage));
