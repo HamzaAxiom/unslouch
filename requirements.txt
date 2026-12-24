@@ -1,2 +1,4 @@
-opencv-python
+opencv-contrib-python
+mediapipe
+numpy
 requests
