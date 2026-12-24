@@ -1,0 +1,9 @@
+# Recordings of a real person: never commit
+data/
+
+# Model files
+models/
+
+# Python
+.venv/
+__pycache__/
