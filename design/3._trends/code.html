@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unslouch — Trends</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3E6188',
+        'light-on-primary': '#F7F9FF',
+        'light-primary-container': '#A8CCF8',
+        'light-on-primary-container': '#1D4469',
+        'light-secondary': '#536071',
+        'light-on-secondary': '#F7F9FF',
+        'light-secondary-container': '#D6E4F7',
+        'light-on-secondary-container': '#465363',
+        'light-error': '#A83836',
+        'light-on-error': '#FFF7F6',
+        'light-error-container': '#FA746F',
+        'light-on-error-container': '#6E0A12',
+        'light-surface': '#FCF9F8',
+        'light-surface-dim': '#DBDAD9',
+        'light-surface-bright': '#FCF9F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3F2',
+        'light-surface-container': '#F0EDED',
+        'light-surface-container-high': '#EAE8E7',
+        'light-surface-container-highest': '#E4E2E2',
+        'light-on-surface': '#323232',
+        'light-on-surface-variant': '#5F5F5F',
+        'light-outline': '#7B7A7A',
+        'light-outline-variant': '#B3B2B1',
+        'light-good': '#006C49',
+        'light-on-good': '#FFFFFF',
+        'light-good-container': '#8CF7C3',
+        'light-on-good-container': '#002113',
+        'light-warning': '#825500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB2',
+        'light-on-warning-container': '#291800',
+        'dark-primary': '#AEC9EB',
+        'dark-on-primary': '#27425E',
+        'dark-primary-container': '#3A5471',
+        'dark-on-primary-container': '#D2E5FF',
+        'dark-secondary': '#BAC8DB',
+        'dark-on-secondary': '#354151',
+        'dark-secondary-container': '#303C4C',
+        'dark-on-secondary-container': '#B3C0D3',
+        'dark-error': '#FA746F',
+        'dark-on-error': '#490006',
+        'dark-error-container': '#871F21',
+        'dark-on-error-container': '#FF9993',
+        'dark-surface': '#0E0E0E',
+        'dark-surface-dim': '#0E0E0E',
+        'dark-surface-bright': '#2C2C2C',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#131313',
+        'dark-surface-container': '#191A1A',
+        'dark-surface-container-high': '#1F2020',
+        'dark-surface-container-highest': '#252626',
+        'dark-on-surface': '#E7E5E5',
+        'dark-on-surface-variant': '#ACABAA',
+        'dark-outline': '#767575',
+        'dark-outline-variant': '#484848',
+        'dark-good': '#70DBA8',
+        'dark-on-good': '#003824',
+        'dark-good-container': '#005236',
+        'dark-on-good-container': '#8CF7C3',
+        'dark-warning': '#FFB94E',
+        'dark-on-warning': '#452B00',
+        'dark-warning-container': '#624000',
+        'dark-on-warning-container': '#FFDDB2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-[1024px] flex items-center justify-center p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="w-full max-w-[1100px] min-h-[720px] bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded flex flex-col overflow-hidden">
+
+    <!-- Windows 11 Title Bar -->
+    <header class="h-9 px-gutter-md flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low shrink-0 select-none">
+      <div class="flex items-center gap-gutter-sm">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="text-light-primary dark:text-dark-primary">
+          <circle cx="8" cy="4.5" r="2.25" stroke="currentColor" stroke-width="1.5"></circle>
+          <path d="M3 13C3 10.2386 5.23858 8 8 8C10.7614 8 13 10.2386 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Unslouch</span>
+      </div>
+      <div class="flex items-center">
+        <button type="button" aria-label="Minimize" class="w-11 h-9 inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+        </button>
+        <button type="button" aria-label="Maximize" class="w-11 h-9 inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_box_outline_blank</span>
+        </button>
+        <button type="button" aria-label="Close" class="w-11 h-9 inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-error-container dark:hover:bg-dark-error-container hover:text-light-on-error-container dark:hover:text-dark-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- App Body -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Left Navigation Rail -->
+      <aside class="w-[216px] shrink-0 p-gutter-sm flex flex-col justify-between border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="../now/Now.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+            <span data-design-text-token="label-lg">Now</span>
+          </a>
+          <a href="../history/History.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_timeline</span>
+            <span data-design-text-token="label-lg">History</span>
+          </a>
+          <a href="../trends/Trends.html" aria-current="page" class="relative flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+            <span class="w-1 h-4 rounded-full bg-light-primary dark:bg-dark-primary absolute left-1" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">show_chart</span>
+            <span data-design-text-token="label-lg">Trends</span>
+          </a>
+          <a href="../reminders/Reminders.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-lg">Reminders</span>
+          </a>
+        </nav>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="../setup/Setup.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Camera setup</span>
+          </a>
+          <div class="px-gutter-md py-gutter-xs flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Video stays on device</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 bg-light-surface-container dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-lg overflow-y-auto">
+
+        <!-- Header + Range Tabs + Empty-state toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Trends</h1>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="toggle-empty-state" type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+              <span id="toggle-empty-label" data-design-text-token="label-md">Show: Not enough data yet</span>
+            </button>
+
+            <!-- COMPONENT: tabs-horizontal -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Time range" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+                <button role="tab" id="tab-week" aria-selected="false" tabindex="-1" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Week</span>
+                </button>
+                <button role="tab" id="tab-month" aria-selected="true" tabindex="0" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Month</span>
+                </button>
+                <button role="tab" id="tab-all" aria-selected="false" tabindex="-1" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">All time</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Populated Trends View -->
+        <div id="trends-populated" class="flex flex-col gap-gutter-lg">
+
+          <!-- One clear sentence at the top -->
+          <p id="trends-headline" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-md">
+            Sitting well 68% of the time, up from 51% in your first week.
+          </p>
+
+          <!-- Line Chart Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sitting well per day</h2>
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">First week baseline: 51%</span>
+            </header>
+
+            <div class="w-full">
+              <svg id="trend-chart" viewBox="0 0 780 210" class="w-full h-[210px]" role="img" aria-label="Line chart showing percent of time sitting well per day rising from 51 percent baseline to 68 percent">
+                <!-- Horizontal grid lines -->
+                <line x1="44" y1="24" x2="764" y2="24" stroke="#484848" stroke-width="1"></line>
+                <line x1="44" y1="72" x2="764" y2="72" stroke="#484848" stroke-width="1"></line>
+                <line x1="44" y1="120" x2="764" y2="120" stroke="#484848" stroke-width="1"></line>
+                <line x1="44" y1="168" x2="764" y2="168" stroke="#484848" stroke-width="1"></line>
+
+                <!-- Y-axis labels -->
+                <text x="34" y="28" text-anchor="end" fill="#ACABAA" font-size="11" font-family="Spline Sans Mono, monospace">100%</text>
+                <text x="34" y="76" text-anchor="end" fill="#ACABAA" font-size="11" font-family="Spline Sans Mono, monospace">75%</text>
+                <text x="34" y="124" text-anchor="end" fill="#ACABAA" font-size="11" font-family="Spline Sans Mono, monospace">50%</text>
+                <text x="34" y="172" text-anchor="end" fill="#ACABAA" font-size="11" font-family="Spline Sans Mono, monospace">25%</text>
+
+                <!-- First week baseline band + dashed line (51% => y=118) -->
+                <rect x="44" y="24" width="144" height="144" fill="#252626" opacity="0.55"></rect>
+                <text x="116" y="42" text-anchor="middle" fill="#ACABAA" font-size="11" font-family="Instrument Sans, sans-serif">First week (baseline)</text>
+                <line x1="44" y1="118" x2="764" y2="118" stroke="#767575" stroke-width="1.5" stroke-dasharray="5 5"></line>
+
+                <!-- Data polyline -->
+                <polyline id="chart-line" fill="none" stroke="#70DBA8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="56,126 104,120 152,114 200,116 248,108 296,104 344,98 392,102 440,94 488,92 536,88 584,90 632,84 680,82 728,85 756,85"></polyline>
+
+                <!-- End dot -->
+                <circle id="chart-end-dot" cx="756" cy="85" r="4.5" fill="#70DBA8"></circle>
+
+                <!-- X-axis labels -->
+                <text x="56" y="194" text-anchor="start" fill="#ACABAA" font-size="11" font-family="Spline Sans Mono, monospace">Nov 25</text>
+                <text x="296" y="194" text-anchor="middle" fill="#ACABAA" font-size="11" font-family="Spline Sans Mono, monospace">Dec 5</text>
+                <text x="536" y="194" text-anchor="middle" fill="#ACABAA" font-size="11" font-family="Spline Sans Mono, monospace">Dec 15</text>
+                <text x="756" y="194" text-anchor="end" fill="#ACABAA" font-size="11" font-family="Spline Sans Mono, monospace">Dec 24</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Three Insight Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <article class="h-full rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-light-good dark:text-dark-good">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">trending_up</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Improved most</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Head forward</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance" data-design-text-token="body-md">Down from 22% to 14% of tracked time</p>
+            </article>
+
+            <article class="h-full rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-light-warning dark:text-dark-warning">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Still needs work</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Slouching down</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Around 8% today, mostly late afternoon</p>
+            </article>
+
+            <article class="h-full rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Correction speed</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">18 seconds</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Median time to sit back after a reminder</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- "Not enough data yet" State -->
+        <div id="trends-empty" hidden class="flex-1 flex flex-col items-center justify-center">
+          <article class="w-full max-w-lg rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[36px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">hourglass_top</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-md">Not enough data yet</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Trends appear after your first 5 days with Unslouch so your first week can serve as a baseline.
+            </p>
+            <div class="w-full flex flex-col gap-gutter-xs pt-gutter-sm">
+              <div class="flex items-center justify-between font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                <span data-design-text-token="label-md">Baseline progress</span>
+                <span data-design-text-token="label-md">2 of 5 days</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden">
+                <div class="w-2/5 h-full bg-light-primary dark:bg-dark-primary rounded-full"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btnEmpty = document.getElementById('toggle-empty-state');
+      const emptyLabel = document.getElementById('toggle-empty-label');
+      const populated = document.getElementById('trends-populated');
+      const empty = document.getElementById('trends-empty');
+      let showEmpty = false;
+
+      btnEmpty.addEventListener('click', function () {
+        showEmpty = !showEmpty;
+        populated.hidden = showEmpty;
+        empty.hidden = !showEmpty;
+        emptyLabel.textContent = showEmpty ? 'Show: With data' : 'Show: Not enough data yet';
+      });
+
+      const tabs = [
+        { el: document.getElementById('tab-week'), headline: 'Sitting well 68% of the time this week, up from 51% in your first week.', points: '56,96 172,94 288,88 404,90 520,86 636,84 756,85' },
+        { el: document.getElementById('tab-month'), headline: 'Sitting well 68% of the time, up from 51% in your first week.', points: '56,126 104,120 152,114 200,116 248,108 296,104 344,98 392,102 440,94 488,92 536,88 584,90 632,84 680,82 728,85 756,85' },
+        { el: document.getElementById('tab-all'), headline: 'Sitting well 64% overall, up from 51% in your first week.', points: '56,124 140,120 224,116 308,110 392,104 476,98 560,92 644,88 756,85' }
+      ];
+
+      tabs.forEach(function (t) {
+        t.el.addEventListener('click', function () {
+          tabs.forEach(function (other) {
+            const active = other === t;
+            other.el.setAttribute('aria-selected', active ? 'true' : 'false');
+            other.el.setAttribute('tabindex', active ? '0' : '-1');
+            other.el.className = active
+              ? 'px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change'
+              : 'px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change';
+          });
+          document.getElementById('trends-headline').textContent = t.headline;
+          document.getElementById('chart-line').setAttribute('points', t.points);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unslouch — Now</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3E6188',
+        'light-on-primary': '#F7F9FF',
+        'light-primary-container': '#A8CCF8',
+        'light-on-primary-container': '#1D4469',
+        'light-secondary': '#536071',
+        'light-on-secondary': '#F7F9FF',
+        'light-secondary-container': '#D6E4F7',
+        'light-on-secondary-container': '#465363',
+        'light-error': '#A83836',
+        'light-on-error': '#FFF7F6',
+        'light-error-container': '#FA746F',
+        'light-on-error-container': '#6E0A12',
+        'light-surface': '#FCF9F8',
+        'light-surface-dim': '#DBDAD9',
+        'light-surface-bright': '#FCF9F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3F2',
+        'light-surface-container': '#F0EDED',
+        'light-surface-container-high': '#EAE8E7',
+        'light-surface-container-highest': '#E4E2E2',
+        'light-on-surface': '#323232',
+        'light-on-surface-variant': '#5F5F5F',
+        'light-outline': '#7B7A7A',
+        'light-outline-variant': '#B3B2B1',
+        'light-good': '#006C49',
+        'light-on-good': '#FFFFFF',
+        'light-good-container': '#8CF7C3',
+        'light-on-good-container': '#002113',
+        'light-warning': '#825500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB2',
+        'light-on-warning-container': '#291800',
+        'dark-primary': '#AEC9EB',
+        'dark-on-primary': '#27425E',
+        'dark-primary-container': '#3A5471',
+        'dark-on-primary-container': '#D2E5FF',
+        'dark-secondary': '#BAC8DB',
+        'dark-on-secondary': '#354151',
+        'dark-secondary-container': '#303C4C',
+        'dark-on-secondary-container': '#B3C0D3',
+        'dark-error': '#FA746F',
+        'dark-on-error': '#490006',
+        'dark-error-container': '#871F21',
+        'dark-on-error-container': '#FF9993',
+        'dark-surface': '#0E0E0E',
+        'dark-surface-dim': '#0E0E0E',
+        'dark-surface-bright': '#2C2C2C',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#131313',
+        'dark-surface-container': '#191A1A',
+        'dark-surface-container-high': '#1F2020',
+        'dark-surface-container-highest': '#252626',
+        'dark-on-surface': '#E7E5E5',
+        'dark-on-surface-variant': '#ACABAA',
+        'dark-outline': '#767575',
+        'dark-outline-variant': '#484848',
+        'dark-good': '#70DBA8',
+        'dark-on-good': '#003824',
+        'dark-good-container': '#005236',
+        'dark-on-good-container': '#8CF7C3',
+        'dark-warning': '#FFB94E',
+        'dark-on-warning': '#452B00',
+        'dark-warning-container': '#624000',
+        'dark-on-warning-container': '#FFDDB2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-[1024px] flex items-center justify-center p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="w-full max-w-[1100px] min-h-[720px] bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded flex flex-col overflow-hidden">
+
+    <!-- Windows 11 Title Bar -->
+    <header class="h-9 px-gutter-md flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low shrink-0 select-none">
+      <div class="flex items-center gap-gutter-sm">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="text-light-primary dark:text-dark-primary">
+          <circle cx="8" cy="4.5" r="2.25" stroke="currentColor" stroke-width="1.5"></circle>
+          <path d="M3 13C3 10.2386 5.23858 8 8 8C10.7614 8 13 10.2386 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Unslouch</span>
+      </div>
+      <div class="flex items-center">
+        <button type="button" aria-label="Minimize" class="w-11 h-9 inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+        </button>
+        <button type="button" aria-label="Maximize" class="w-11 h-9 inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_box_outline_blank</span>
+        </button>
+        <button type="button" aria-label="Close" class="w-11 h-9 inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-error-container dark:hover:bg-dark-error-container hover:text-light-on-error-container dark:hover:text-dark-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- App Body -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Left Navigation Rail -->
+      <aside class="w-[216px] shrink-0 p-gutter-sm flex flex-col justify-between border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="../now/Now.html" aria-current="page" class="relative flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+            <span class="w-1 h-4 rounded-full bg-light-primary dark:bg-dark-primary absolute left-1" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">videocam</span>
+            <span data-design-text-token="label-lg">Now</span>
+          </a>
+          <a href="../history/History.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_timeline</span>
+            <span data-design-text-token="label-lg">History</span>
+          </a>
+          <a href="../trends/Trends.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">show_chart</span>
+            <span data-design-text-token="label-lg">Trends</span>
+          </a>
+          <a href="../reminders/Reminders.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-lg">Reminders</span>
+          </a>
+        </nav>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="../setup/Setup.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Camera setup</span>
+          </a>
+          <div class="px-gutter-md py-gutter-xs flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Video stays on device</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 bg-light-surface-container dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-lg overflow-y-auto">
+
+        <!-- Page Header -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Now</h1>
+          </div>
+          <div class="flex items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <button type="button" id="btn-demo-good" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+              <span data-design-text-token="label-md">Good posture</span>
+            </button>
+            <button type="button" id="btn-demo-warn" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+              <span data-design-text-token="label-md">Two warnings</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary 12-col Grid -->
+        <div class="grid grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Live Camera Preview with Skeleton (7 cols) -->
+          <section class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+              <div class="relative aspect-[4/3] w-full flex items-center justify-center bg-light-surface-dim dark:bg-dark-surface-container-low">
+                <!-- Subtle camera silhouette + head/shoulder skeleton SVG -->
+                <svg id="skeleton-svg" viewBox="0 0 480 360" class="w-full h-full" role="img" aria-label="Live camera preview with head and shoulders posture skeleton">
+                  <!-- Subtle desk & chair background silhouette (no gradients, no stock photo) -->
+                  <rect x="0" y="0" width="480" height="360" fill="#131313"></rect>
+                  <rect x="115" y="120" width="250" height="240" rx="28" fill="#191A1A"></rect>
+                  <path d="M120 360 C120 270 165 235 240 235 C315 235 360 270 360 360 Z" fill="#1F2020"></path>
+                  <circle cx="240" cy="146" r="46" fill="#1F2020"></circle>
+
+                  <!-- Neutral reference crosshair ticks -->
+                  <line x1="240" y1="56" x2="240" y2="72" stroke="#484848" stroke-width="1.5" stroke-dasharray="3 3"></line>
+                  <line x1="128" y1="244" x2="148" y2="244" stroke="#484848" stroke-width="1.5" stroke-dasharray="3 3"></line>
+                  <line x1="332" y1="244" x2="352" y2="244" stroke="#484848" stroke-width="1.5" stroke-dasharray="3 3"></line>
+
+                  <!-- Live Posture Skeleton (head + neck + shoulders) -->
+                  <g id="skeleton-group" stroke="#70DBA8" fill="#70DBA8">
+                    <!-- Spine / neck -->
+                    <line id="skel-neck" x1="240" y1="184" x2="240" y2="244" stroke-width="3" stroke-linecap="round"></line>
+                    <!-- Shoulder line -->
+                    <line id="skel-shoulders" x1="164" y1="244" x2="316" y2="244" stroke-width="3" stroke-linecap="round"></line>
+                    <!-- Upper arms -->
+                    <line id="skel-arm-l" x1="164" y1="244" x2="148" y2="316" stroke-width="2.5" stroke-linecap="round"></line>
+                    <line id="skel-arm-r" x1="316" y1="244" x2="332" y2="316" stroke-width="2.5" stroke-linecap="round"></line>
+                    <!-- Head circle -->
+                    <circle id="skel-head" cx="240" cy="146" r="36" fill="none" stroke-width="2.5"></circle>
+                    <!-- Eye level guide -->
+                    <line id="skel-eyes" x1="224" y1="144" x2="256" y2="144" stroke-width="2" stroke-linecap="round"></line>
+                    <!-- Joints -->
+                    <circle id="skel-joint-c" cx="240" cy="244" r="5"></circle>
+                    <circle id="skel-joint-l" cx="164" cy="244" r="5"></circle>
+                    <circle id="skel-joint-r" cx="316" cy="244" r="5"></circle>
+                  </g>
+                </svg>
+
+                <!-- Top-left camera indicator -->
+                <div class="absolute top-3 left-3 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high/90 dark:bg-dark-surface-container-high/90 border border-light-outline-variant dark:border-dark-outline-variant">
+                  <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">videocam</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Integrated Webcam (HD)</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Status, Controls & Today Summary (5 cols) -->
+          <section class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-md">
+
+            <!-- Current Posture Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Current posture</span>
+                <!-- COMPONENT: badge-good -->
+                <span id="status-badge" data-component-id="badge-good" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-good-container dark:bg-dark-good-container text-light-on-good-container dark:text-dark-on-good-container font-label text-label-md">
+                  <span id="status-badge-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  <span id="status-badge-text" data-design-text-token="label-md">Good</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="posture-label" class="font-headline text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">Sitting well</h2>
+                <p id="posture-secondary" hidden class="font-title text-title-lg text-light-warning dark:text-dark-warning" data-design-text-token="title-lg">Uneven shoulders</p>
+                <div class="flex items-center gap-gutter-xs pt-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                  <span class="font-body text-body-md" data-design-text-token="body-md">Held for</span>
+                  <span id="posture-duration" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">14m 20s</span>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                <!-- COMPONENT: button-primary -->
+                <button id="btn-neutral" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[36px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+                  <span id="btn-neutral-text" data-design-text-token="label-lg">Set neutral pose</span>
+                </button>
+
+                <!-- COMPONENT: button-with-icon -->
+                <button id="btn-pause" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[36px] rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-bright dark:hover:bg-dark-surface-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+                  <span id="btn-pause-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
+                  <span id="btn-pause-text" data-design-text-token="label-lg">Pause</span>
+                </button>
+              </div>
+              <p id="neutral-feedback" hidden class="font-body text-body-md text-light-good dark:text-dark-good" data-design-text-token="body-md">Neutral pose updated.</p>
+            </article>
+
+            <!-- Today Summary Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Today</h3>
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Thu, Dec 24</span>
+              </header>
+
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                  <div class="flex items-center gap-gutter-xs text-light-good dark:text-dark-good">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Sitting well</span>
+                  </div>
+                  <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">4h 12m</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">68% of 6h 10m</span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+                  <div class="flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">notifications</span>
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Reminders</span>
+                  </div>
+                  <span class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">7</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Since 9:00 AM</span>
+                </div>
+              </div>
+            </article>
+
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btnGood = document.getElementById('btn-demo-good');
+      const btnWarn = document.getElementById('btn-demo-warn');
+      const badge = document.getElementById('status-badge');
+      const badgeIcon = document.getElementById('status-badge-icon');
+      const badgeText = document.getElementById('status-badge-text');
+      const postureLabel = document.getElementById('posture-label');
+      const postureSecondary = document.getElementById('posture-secondary');
+      const postureDuration = document.getElementById('posture-duration');
+      const skelGroup = document.getElementById('skeleton-group');
+      const skelHead = document.getElementById('skel-head');
+      const skelNeck = document.getElementById('skel-neck');
+      const skelShoulders = document.getElementById('skel-shoulders');
+      const skelJointL = document.getElementById('skel-joint-l');
+      const skelJointR = document.getElementById('skel-joint-r');
+      const skelEyes = document.getElementById('skel-eyes');
+      const btnNeutral = document.getElementById('btn-neutral');
+      const neutralFeedback = document.getElementById('neutral-feedback');
+      const btnPause = document.getElementById('btn-pause');
+      const btnPauseIcon = document.getElementById('btn-pause-icon');
+      const btnPauseText = document.getElementById('btn-pause-text');
+
+      let paused = false;
+
+      function setGoodState() {
+        btnGood.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-label text-label-md';
+        btnWarn.className = 'px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md';
+        badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-good-container dark:bg-dark-good-container text-light-on-good-container dark:text-dark-on-good-container font-label text-label-md';
+        badgeIcon.textContent = 'check_circle';
+        badgeText.textContent = 'Good';
+        postureLabel.textContent = 'Sitting well';
+        postureSecondary.hidden = true;
+        postureDuration.textContent = '14m 20s';
+        skelGroup.setAttribute('stroke', '#70DBA8');
+        skelGroup.setAttribute('fill', '#70DBA8');
+        skelHead.setAttribute('cx', '240');
+        skelHead.setAttribute('cy', '146');
+        skelEyes.setAttribute('x1', '224');
+        skelEyes.setAttribute('x2', '256');
+        skelEyes.setAttribute('y1', '144');
+        skelEyes.setAttribute('y2', '144');
+        skelNeck.setAttribute('x1', '240');
+        skelNeck.setAttribute('y1', '184');
+        skelShoulders.setAttribute('y1', '244');
+        skelShoulders.setAttribute('y2', '244');
+        skelJointL.setAttribute('cy', '244');
+        skelJointR.setAttribute('cy', '244');
+      }
+
+      function setWarnState() {
+        btnWarn.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-label text-label-md';
+        btnGood.className = 'px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md';
+        badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-md';
+        badgeIcon.textContent = 'warning';
+        badgeText.textContent = 'Warning';
+        postureLabel.textContent = 'Head forward';
+        postureSecondary.hidden = false;
+        postureSecondary.textContent = 'Uneven shoulders';
+        postureDuration.textContent = '1m 12s';
+        skelGroup.setAttribute('stroke', '#FFB94E');
+        skelGroup.setAttribute('fill', '#FFB94E');
+        skelHead.setAttribute('cx', '252');
+        skelHead.setAttribute('cy', '166');
+        skelEyes.setAttribute('x1', '236');
+        skelEyes.setAttribute('x2', '268');
+        skelEyes.setAttribute('y1', '164');
+        skelEyes.setAttribute('y2', '168');
+        skelNeck.setAttribute('x1', '250');
+        skelNeck.setAttribute('y1', '202');
+        skelShoulders.setAttribute('y1', '236');
+        skelShoulders.setAttribute('y2', '254');
+        skelJointL.setAttribute('cy', '236');
+        skelJointR.setAttribute('cy', '254');
+      }
+
+      btnGood.addEventListener('click', setGoodState);
+      btnWarn.addEventListener('click', setWarnState);
+
+      btnNeutral.addEventListener('click', function () {
+        setGoodState();
+        neutralFeedback.hidden = false;
+        setTimeout(function () { neutralFeedback.hidden = true; }, 2200);
+      });
+
+      btnPause.addEventListener('click', function () {
+        paused = !paused;
+        if (paused) {
+          btnPauseIcon.textContent = 'play_arrow';
+          btnPauseText.textContent = 'Resume';
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md';
+          badgeIcon.textContent = 'pause_circle';
+          badgeText.textContent = 'Paused';
+        } else {
+          btnPauseIcon.textContent = 'pause';
+          btnPauseText.textContent = 'Pause';
+          setGoodState();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unslouch — Tray popup</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3E6188',
+        'light-on-primary': '#F7F9FF',
+        'light-primary-container': '#A8CCF8',
+        'light-on-primary-container': '#1D4469',
+        'light-secondary': '#536071',
+        'light-on-secondary': '#F7F9FF',
+        'light-secondary-container': '#D6E4F7',
+        'light-on-secondary-container': '#465363',
+        'light-error': '#A83836',
+        'light-on-error': '#FFF7F6',
+        'light-error-container': '#FA746F',
+        'light-on-error-container': '#6E0A12',
+        'light-surface': '#FCF9F8',
+        'light-surface-dim': '#DBDAD9',
+        'light-surface-bright': '#FCF9F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3F2',
+        'light-surface-container': '#F0EDED',
+        'light-surface-container-high': '#EAE8E7',
+        'light-surface-container-highest': '#E4E2E2',
+        'light-on-surface': '#323232',
+        'light-on-surface-variant': '#5F5F5F',
+        'light-outline': '#7B7A7A',
+        'light-outline-variant': '#B3B2B1',
+        'light-good': '#006C49',
+        'light-on-good': '#FFFFFF',
+        'light-good-container': '#8CF7C3',
+        'light-on-good-container': '#002113',
+        'light-warning': '#825500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB2',
+        'light-on-warning-container': '#291800',
+        'dark-primary': '#AEC9EB',
+        'dark-on-primary': '#27425E',
+        'dark-primary-container': '#3A5471',
+        'dark-on-primary-container': '#D2E5FF',
+        'dark-secondary': '#BAC8DB',
+        'dark-on-secondary': '#354151',
+        'dark-secondary-container': '#303C4C',
+        'dark-on-secondary-container': '#B3C0D3',
+        'dark-error': '#FA746F',
+        'dark-on-error': '#490006',
+        'dark-error-container': '#871F21',
+        'dark-on-error-container': '#FF9993',
+        'dark-surface': '#0E0E0E',
+        'dark-surface-dim': '#0E0E0E',
+        'dark-surface-bright': '#2C2C2C',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#131313',
+        'dark-surface-container': '#191A1A',
+        'dark-surface-container-high': '#1F2020',
+        'dark-surface-container-highest': '#252626',
+        'dark-on-surface': '#E7E5E5',
+        'dark-on-surface-variant': '#ACABAA',
+        'dark-outline': '#767575',
+        'dark-outline-variant': '#484848',
+        'dark-good': '#70DBA8',
+        'dark-on-good': '#003824',
+        'dark-good-container': '#005236',
+        'dark-on-good-container': '#8CF7C3',
+        'dark-warning': '#FFB94E',
+        'dark-on-warning': '#452B00',
+        'dark-warning-container': '#624000',
+        'dark-on-warning-container': '#FFDDB2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-transparent text-light-on-surface dark:text-dark-on-surface font-body antialiased m-0 p-0">
+
+  <div class="w-[320px] rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="text-light-primary dark:text-dark-primary">
+          <circle cx="8" cy="4.5" r="2.25" stroke="currentColor" stroke-width="1.5"></circle>
+          <path d="M3 13C3 10.2386 5.23858 8 8 8C10.7614 8 13 10.2386 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Unslouch</span>
+      </div>
+      <span id="tray-status-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-good-container dark:bg-dark-good-container text-light-on-good-container dark:text-dark-on-good-container font-label text-label-sm">
+        <span id="tray-status-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+        <span id="tray-status-text" data-design-text-token="label-sm">Good</span>
+      </span>
+    </div>
+
+    <!-- Current Posture + Today Summary -->
+    <div class="flex flex-col gap-gutter-sm p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex items-baseline justify-between gap-gutter-sm">
+        <span id="tray-posture" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Sitting well</span>
+        <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">14m 20s</span>
+      </div>
+      <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Sitting well today</span>
+        <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">4h 12m</span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="grid grid-cols-2 gap-gutter-sm">
+      <button id="tray-pause" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm min-h-[36px] rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:bg-light-surface-bright dark:hover:bg-dark-surface-bright transition-colors duration-state-change">
+        <span id="tray-pause-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">pause</span>
+        <span id="tray-pause-text" data-design-text-token="label-lg">Pause</span>
+      </button>
+      <a href="../screens/now/Now.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm min-h-[36px] rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Open Unslouch</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('tray-pause');
+      const icon = document.getElementById('tray-pause-icon');
+      const text = document.getElementById('tray-pause-text');
+      const badge = document.getElementById('tray-status-badge');
+      const badgeIcon = document.getElementById('tray-status-icon');
+      const badgeText = document.getElementById('tray-status-text');
+      let paused = false;
+
+      btn.addEventListener('click', function () {
+        paused = !paused;
+        if (paused) {
+          icon.textContent = 'play_arrow';
+          text.textContent = 'Resume';
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-highest dark:bg-dark-surface-container-highest text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm';
+          badgeIcon.textContent = 'pause_circle';
+          badgeText.textContent = 'Paused';
+        } else {
+          icon.textContent = 'pause';
+          text.textContent = 'Pause';
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-good-container dark:bg-dark-good-container text-light-on-good-container dark:text-dark-on-good-container font-label text-label-sm';
+          badgeIcon.textContent = 'check_circle';
+          badgeText.textContent = 'Good';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

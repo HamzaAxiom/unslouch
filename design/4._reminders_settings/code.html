@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unslouch — Reminders</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3E6188',
+        'light-on-primary': '#F7F9FF',
+        'light-primary-container': '#A8CCF8',
+        'light-on-primary-container': '#1D4469',
+        'light-secondary': '#536071',
+        'light-on-secondary': '#F7F9FF',
+        'light-secondary-container': '#D6E4F7',
+        'light-on-secondary-container': '#465363',
+        'light-error': '#A83836',
+        'light-on-error': '#FFF7F6',
+        'light-error-container': '#FA746F',
+        'light-on-error-container': '#6E0A12',
+        'light-surface': '#FCF9F8',
+        'light-surface-dim': '#DBDAD9',
+        'light-surface-bright': '#FCF9F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3F2',
+        'light-surface-container': '#F0EDED',
+        'light-surface-container-high': '#EAE8E7',
+        'light-surface-container-highest': '#E4E2E2',
+        'light-on-surface': '#323232',
+        'light-on-surface-variant': '#5F5F5F',
+        'light-outline': '#7B7A7A',
+        'light-outline-variant': '#B3B2B1',
+        'light-good': '#006C49',
+        'light-on-good': '#FFFFFF',
+        'light-good-container': '#8CF7C3',
+        'light-on-good-container': '#002113',
+        'light-warning': '#825500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB2',
+        'light-on-warning-container': '#291800',
+        'dark-primary': '#AEC9EB',
+        'dark-on-primary': '#27425E',
+        'dark-primary-container': '#3A5471',
+        'dark-on-primary-container': '#D2E5FF',
+        'dark-secondary': '#BAC8DB',
+        'dark-on-secondary': '#354151',
+        'dark-secondary-container': '#303C4C',
+        'dark-on-secondary-container': '#B3C0D3',
+        'dark-error': '#FA746F',
+        'dark-on-error': '#490006',
+        'dark-error-container': '#871F21',
+        'dark-on-error-container': '#FF9993',
+        'dark-surface': '#0E0E0E',
+        'dark-surface-dim': '#0E0E0E',
+        'dark-surface-bright': '#2C2C2C',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#131313',
+        'dark-surface-container': '#191A1A',
+        'dark-surface-container-high': '#1F2020',
+        'dark-surface-container-highest': '#252626',
+        'dark-on-surface': '#E7E5E5',
+        'dark-on-surface-variant': '#ACABAA',
+        'dark-outline': '#767575',
+        'dark-outline-variant': '#484848',
+        'dark-good': '#70DBA8',
+        'dark-on-good': '#003824',
+        'dark-good-container': '#005236',
+        'dark-on-good-container': '#8CF7C3',
+        'dark-warning': '#FFB94E',
+        'dark-on-warning': '#452B00',
+        'dark-warning-container': '#624000',
+        'dark-on-warning-container': '#FFDDB2',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-[1024px] flex items-center justify-center p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="w-full max-w-[1100px] min-h-[720px] bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded flex flex-col overflow-hidden">
+
+    <!-- Windows 11 Title Bar -->
+    <header class="h-9 px-gutter-md flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low shrink-0 select-none">
+      <div class="flex items-center gap-gutter-sm">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="text-light-primary dark:text-dark-primary">
+          <circle cx="8" cy="4.5" r="2.25" stroke="currentColor" stroke-width="1.5"></circle>
+          <path d="M3 13C3 10.2386 5.23858 8 8 8C10.7614 8 13 10.2386 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Unslouch</span>
+      </div>
+      <div class="flex items-center">
+        <button type="button" aria-label="Minimize" class="w-11 h-9 inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+        </button>
+        <button type="button" aria-label="Maximize" class="w-11 h-9 inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_box_outline_blank</span>
+        </button>
+        <button type="button" aria-label="Close" class="w-11 h-9 inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-error-container dark:hover:bg-dark-error-container hover:text-light-on-error-container dark:hover:text-dark-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- App Body -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Left Navigation Rail -->
+      <aside class="w-[216px] shrink-0 p-gutter-sm flex flex-col justify-between border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="../now/Now.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+            <span data-design-text-token="label-lg">Now</span>
+          </a>
+          <a href="../history/History.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_timeline</span>
+            <span data-design-text-token="label-lg">History</span>
+          </a>
+          <a href="../trends/Trends.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">show_chart</span>
+            <span data-design-text-token="label-lg">Trends</span>
+          </a>
+          <a href="../reminders/Reminders.html" aria-current="page" class="relative flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+            <span class="w-1 h-4 rounded-full bg-light-primary dark:bg-dark-primary absolute left-1" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-lg">Reminders</span>
+          </a>
+        </nav>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="../setup/Setup.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Camera setup</span>
+          </a>
+          <div class="px-gutter-md py-gutter-xs flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Video stays on device</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 bg-light-surface-container dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-lg overflow-y-auto">
+
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Reminders</h1>
+
+        <div class="flex flex-col gap-gutter-md max-w-3xl">
+
+          <!-- Step 1: Notification -->
+          <section class="rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Step 1 · Notification</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Shows a quiet Windows toast after bad posture continues.</p>
+              </div>
+              <button data-toggle-switch type="button" role="switch" aria-checked="true" aria-label="Step 1 notification" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-light-primary dark:bg-dark-primary p-0.5 transition-colors duration-state-change">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <label for="step1-delay" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Delay after bad posture starts</label>
+              <select id="step1-delay" class="rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+                <option value="30">30 seconds</option>
+                <option value="60" selected>60 seconds</option>
+                <option value="90">90 seconds</option>
+                <option value="120">120 seconds</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- Step 2: Beep -->
+          <section class="rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Step 2 · Gentle beep</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Plays a soft chime if posture is not corrected.</p>
+              </div>
+              <button data-toggle-switch type="button" role="switch" aria-checked="true" aria-label="Step 2 gentle beep" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-light-primary dark:bg-dark-primary p-0.5 transition-colors duration-state-change">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <label for="step2-delay" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">After notification</label>
+                <select id="step2-delay" class="rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+                  <option value="15">15 more seconds</option>
+                  <option value="30" selected>30 more seconds</option>
+                  <option value="60">60 more seconds</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <label for="beep-volume" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Volume</label>
+                <input id="beep-volume" type="range" min="10" max="100" value="45" class="w-28 accent-light-primary dark:accent-dark-primary">
+                <span id="beep-volume-val" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums w-10" data-design-text-token="mono-md">45%</span>
+                <button id="btn-test-beep" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-highest dark:bg-dark-surface-container-highest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-bright dark:hover:bg-dark-surface-bright transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                  <span id="test-beep-label" data-design-text-token="label-md">Test</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 3: Screen break -->
+          <section class="rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Step 3 · Screen break</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Dims the screen until you sit back for 5 seconds. Off by default.</p>
+              </div>
+              <button data-toggle-switch type="button" role="switch" aria-checked="false" aria-label="Step 3 screen break" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest border border-light-outline dark:border-dark-outline p-0.5 transition-colors duration-state-change">
+                <span class="pointer-events-none inline-block h-4 w-4 translate-x-0.5 rounded-full bg-light-on-surface-variant dark:bg-dark-on-surface-variant transition-transform duration-state-change"></span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <label for="step3-delay" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">After beep</label>
+              <select id="step3-delay" class="rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+                <option value="30">30 more seconds</option>
+                <option value="60" selected>60 more seconds</option>
+                <option value="120">120 more seconds</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- Quiet hours & Interruptions -->
+          <section class="rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Quiet hours</span>
+                <div class="flex items-center gap-gutter-xs">
+                  <input type="time" value="20:00" aria-label="Quiet hours start" class="rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+                  <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">to</span>
+                  <input type="time" value="08:00" aria-label="Quiet hours end" class="rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+                </div>
+              </div>
+              <button data-toggle-switch type="button" role="switch" aria-checked="true" aria-label="Quiet hours" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-light-primary dark:bg-dark-primary p-0.5 transition-colors duration-state-change">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Do not interrupt during calls or full-screen apps</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Pauses reminders when your microphone is in use or a full-screen window is active.</span>
+              </div>
+              <button data-toggle-switch type="button" role="switch" aria-checked="true" aria-label="Do not interrupt during calls or full-screen apps" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-light-primary dark:bg-dark-primary p-0.5 transition-colors duration-state-change">
+                <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('[data-toggle-switch]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const on = btn.getAttribute('aria-checked') === 'true';
+          const next = !on;
+          btn.setAttribute('aria-checked', next ? 'true' : 'false');
+          const thumb = btn.querySelector('span');
+          if (next) {
+            btn.className = 'relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-light-primary dark:bg-dark-primary p-0.5 transition-colors duration-state-change';
+            thumb.className = 'pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-light-on-primary dark:bg-dark-on-primary transition-transform duration-state-change';
+          } else {
+            btn.className = 'relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest border border-light-outline dark:border-dark-outline p-0.5 transition-colors duration-state-change';
+            thumb.className = 'pointer-events-none inline-block h-4 w-4 translate-x-0.5 rounded-full bg-light-on-surface-variant dark:bg-dark-on-surface-variant transition-transform duration-state-change';
+          }
+        });
+      });
+
+      const vol = document.getElementById('beep-volume');
+      const volVal = document.getElementById('beep-volume-val');
+      vol.addEventListener('input', function () {
+        volVal.textContent = vol.value + '%';
+      });
+
+      const testBtn = document.getElementById('btn-test-beep');
+      const testLabel = document.getElementById('test-beep-label');
+      testBtn.addEventListener('click', function () {
+        testLabel.textContent = 'Played';
+        setTimeout(function () { testLabel.textContent = 'Test'; }, 1200);
+      });
+    })();
+  </script>
+
+
+</body></html>
