@@ -14,3 +14,6 @@ public enum Posture
 /// <param name="Active">Everything noticed right now. There can be more than one.</param>
 /// <param name="Duration">How long this posture has been held.</param>
 public record PostureReading(IReadOnlyList<Posture> Active, TimeSpan Duration);
+
+/// <summary>Totals for one day. Tracked leaves out time paused or away.</summary>
+public record DaySummary(TimeSpan SittingWell, TimeSpan Tracked, int Reminders);

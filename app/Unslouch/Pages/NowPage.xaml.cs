@@ -8,12 +8,18 @@ namespace Unslouch.Pages;
 /// <summary>Shows the current posture. The layout is in NowPage.xaml.</summary>
 public sealed partial class NowPage : Page
 {
+    // Two columns need this much width at normal text size.
+    private const double WideWidth = 520;
+
     private readonly FakePostureSource _source = App.Posture;
+    private readonly double _textScale = new UISettings().TextScaleFactor;
 
     public NowPage()
     {
         InitializeComponent();
-        StatusArea.MinHeight = 76 * new UISettings().TextScaleFactor; // two lines of status text
+        // Larger text needs more room, so it switches to one column sooner.
+        SizeChanged += (_, e) =>
+            VisualStateManager.GoToState(this, e.NewSize.Width >= WideWidth * _textScale ? "Wide" : "Stacked", false);
     }
 
     // Listen only while this page is on screen. The source keeps running in the background.
@@ -30,6 +36,11 @@ public sealed partial class NowPage : Page
         PauseButton.Content = _source.IsPaused ? "Resume" : "Pause";
         NeutralButton.IsEnabled = !_source.IsPaused;
 
+        DaySummary today = _source.Today;
+        GoodTimeText.Text = FormatHours(today.SittingWell);
+        GoodShareText.Text = $"{today.SittingWell / today.Tracked:P0} of {FormatHours(today.Tracked)}";
+        RemindersText.Text = today.Reminders.ToString();
+
         if (_source.IsPaused)
         {
             Show("Paused", "Your posture is not being checked", PausedIcon);
@@ -40,7 +51,7 @@ public sealed partial class NowPage : Page
         bool good = reading.Active.Count == 0;
         Show(
             good ? "Sitting well" : Describe(reading.Active),
-            $"for {FormatDuration(reading.Duration)}",
+            $"Held for {FormatDuration(reading.Duration)}",
             good ? GoodIcon : WarningIcon);
     }
 
@@ -87,6 +98,8 @@ public sealed partial class NowPage : Page
         }));
         return char.ToUpper(text[0]) + text[1..];
     }
+
+    private static string FormatHours(TimeSpan time) => $"{(int)time.TotalHours} h {time.Minutes} min";
 
     private static string FormatDuration(TimeSpan time) =>
         time.TotalMinutes < 1 ? $"{time.Seconds} s" : $"{(int)time.TotalMinutes} min {time.Seconds} s";
