@@ -34,6 +34,3 @@ public record PostureReading(IReadOnlyList<Posture> Active, TimeSpan Duration)
         return char.ToUpper(text[0]) + text[1..];
     }
 }
-
-/// <summary>Totals for one day. Tracked leaves out time paused or away.</summary>
-public record DaySummary(TimeSpan SittingWell, TimeSpan Tracked, int Reminders);

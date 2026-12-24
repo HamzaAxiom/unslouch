@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Microsoft.Windows.AppNotifications;
 using Microsoft.Windows.AppNotifications.Builder;
+using Unslouch.History;
 
 namespace Unslouch.Reminders;
 
@@ -9,6 +10,7 @@ namespace Unslouch.Reminders;
 public sealed class ReminderService : IDisposable
 {
     private readonly FakePostureSource _source;
+    private readonly HistoryRecorder _history;
     private readonly ReminderTimer _timer = new();
     private readonly Chime _chime = new();
     private readonly Stopwatch _clock = Stopwatch.StartNew();
@@ -19,9 +21,10 @@ public sealed class ReminderService : IDisposable
     /// <summary>Raised when you click a notification. Not on the UI thread.</summary>
     public event Action? NotificationClicked;
 
-    public ReminderService(FakePostureSource source)
+    public ReminderService(FakePostureSource source, HistoryRecorder history)
     {
         _source = source;
+        _history = history;
         _source.Changed += Check;
         RegisterForNotifications();
     }
@@ -59,11 +62,12 @@ public sealed class ReminderService : IDisposable
         if (due.HasFlag(Reminder.Notification))
         {
             ShowNotification(reading.Describe(), "Sit back when you are ready.");
-            _source.CountReminder();
+            _history.AddReminder(Reminder.Notification, DateTimeOffset.Now);
         }
         if (due.HasFlag(Reminder.Beep))
         {
             _ = _chime.PlayAsync(Settings.BeepVolume);
+            _history.AddReminder(Reminder.Beep, DateTimeOffset.Now);
         }
     }
 

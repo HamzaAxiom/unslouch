@@ -27,10 +27,6 @@ public class FakePostureSource
 
     public PostureReading Latest => new(Script[_step].Active, TimeSpan.FromSeconds(_seconds));
 
-    /// <summary>Starts from the numbers in the design, then counts up.</summary>
-    public DaySummary Today { get; private set; } =
-        new(new TimeSpan(4, 12, 0), new TimeSpan(6, 10, 0), Reminders: 7);
-
     public bool IsPaused => !_timer.IsEnabled;
 
     public FakePostureSource()
@@ -50,8 +46,6 @@ public class FakePostureSource
         Changed?.Invoke();
     }
 
-    public void CountReminder() => Today = Today with { Reminders = Today.Reminders + 1 };
-
     /// <summary>Pretends the current pose is now neutral, by restarting the loop.</summary>
     public void SetNeutral()
     {
@@ -62,14 +56,6 @@ public class FakePostureSource
 
     private void Advance()
     {
-        TimeSpan second = TimeSpan.FromSeconds(1);
-        bool good = Script[_step].Active.Length == 0;
-        Today = Today with
-        {
-            Tracked = Today.Tracked + second,
-            SittingWell = Today.SittingWell + (good ? second : TimeSpan.Zero),
-        };
-
         _seconds++;
         if (_seconds >= Script[_step].Seconds)
         {

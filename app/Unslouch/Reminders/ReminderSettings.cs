@@ -23,11 +23,7 @@ public class ReminderSettings
     /// <summary>Also works across midnight, such as 20:00 to 08:00.</summary>
     public bool IsQuietAt(TimeOnly time) => QuietHoursOn && time.IsBetween(QuietFrom, QuietTo);
 
-    // Tests set UNSLOUCH_DATA_DIR so they never touch your real settings.
-    private static string FilePath => Path.Combine(
-        Environment.GetEnvironmentVariable("UNSLOUCH_DATA_DIR")
-            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Unslouch"),
-        "reminders.json");
+    private static string FilePath => AppFolder.PathTo("reminders.json");
 
     /// <summary>Falls back to the defaults if the file is missing or damaged.</summary>
     public static ReminderSettings Load()

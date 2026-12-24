@@ -55,6 +55,13 @@
                     x:Name="DemoNote"
                     Style="{StaticResource QuietTextStyle}"
                     Text="Made-up demo data" />
+                <InfoBar
+                    x:Name="NotSavingMessage"
+                    Title="History is not being saved"
+                    Margin="0,8,0,0"
+                    IsClosable="False"
+                    Message="Unslouch may already be open in another window, or the disk may be full."
+                    Severity="Warning" />
             </StackPanel>
 
             <!-- The camera picture will go here -->

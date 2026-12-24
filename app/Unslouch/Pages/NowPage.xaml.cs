@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using Unslouch.History;
 using Windows.UI.ViewManagement;
 
 namespace Unslouch.Pages;
@@ -36,10 +37,13 @@ public sealed partial class NowPage : Page
         PauseButton.Content = _source.IsPaused ? "Resume" : "Pause";
         NeutralButton.IsEnabled = !_source.IsPaused;
 
-        DaySummary today = _source.Today;
-        GoodTimeText.Text = FormatHours(today.SittingWell);
-        GoodShareText.Text = $"{today.SittingWell / today.Tracked:P0} of {FormatHours(today.Tracked)}";
+        DaySummary today = App.History.Summarize(DateOnly.FromDateTime(DateTime.Now));
+        GoodTimeText.Text = FormatDuration(today.SittingWell);
+        GoodShareText.Text = today.Tracked > TimeSpan.Zero
+            ? $"{today.SittingWell / today.Tracked:P0} of {FormatDuration(today.Tracked)}"
+            : "Nothing recorded yet";
         RemindersText.Text = today.Reminders.ToString();
+        NotSavingMessage.IsOpen = !App.History.IsSaving;
 
         if (_source.IsPaused)
         {
@@ -84,8 +88,10 @@ public sealed partial class NowPage : Page
         }
     }
 
-    private static string FormatHours(TimeSpan time) => $"{(int)time.TotalHours} h {time.Minutes} min";
-
-    private static string FormatDuration(TimeSpan time) =>
-        time.TotalMinutes < 1 ? $"{time.Seconds} s" : $"{(int)time.TotalMinutes} min {time.Seconds} s";
+    private static string FormatDuration(TimeSpan time) => time switch
+    {
+        { TotalMinutes: < 1 } => $"{time.Seconds} s",
+        { TotalHours: < 1 } => $"{time.Minutes} min {time.Seconds} s",
+        _ => $"{(int)time.TotalHours} h {time.Minutes} min",
+    };
 }
