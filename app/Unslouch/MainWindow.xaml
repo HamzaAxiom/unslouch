@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Unslouch.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Unslouch">
+
+    <!-- Mica: the soft Windows 11 background that picks up your wallpaper color -->
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <!-- Rows: title bar, preview (takes the spare space), status, buttons -->
+    <Grid x:Name="Root">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TitleBar x:Name="AppTitleBar" Title="Unslouch" />
+
+        <!-- The camera picture will go here -->
+        <Border
+            Grid.Row="1"
+            Margin="24,8,24,0"
+            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="8">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
+                <FontIcon
+                    FontSize="32"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Glyph="&#xE714;" />
+                <TextBlock HorizontalAlignment="Center" Text="Camera not connected yet" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Style="{ThemeResource CaptionTextBlockStyle}"
+                    Text="The posture below is made-up demo data"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="2" Margin="24,24,24,0" Spacing="4">
+            <!-- Only one of these three icons is visible at a time -->
+            <Grid Height="32">
+                <FontIcon
+                    x:Name="GoodIcon"
+                    FontSize="28"
+                    Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                    Glyph="&#xE73E;" />
+                <FontIcon
+                    x:Name="WarningIcon"
+                    FontSize="28"
+                    Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                    Glyph="&#xE7BA;"
+                    Visibility="Collapsed" />
+                <FontIcon
+                    x:Name="PausedIcon"
+                    FontSize="28"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Glyph="&#xE769;"
+                    Visibility="Collapsed" />
+            </Grid>
+            <!-- The code sets MinHeight to fit two lines, so the layout does not jump -->
+            <Grid x:Name="StatusArea">
+                <TextBlock
+                    x:Name="StatusText"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    AutomationProperties.LiveSetting="Polite"
+                    Style="{ThemeResource TitleTextBlockStyle}"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+            </Grid>
+            <TextBlock
+                x:Name="DetailText"
+                HorizontalAlignment="Center"
+                TextAlignment="Center"
+                TextWrapping="Wrap"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <Grid Grid.Row="3" Margin="24" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+            <Button
+                x:Name="NeutralButton"
+                HorizontalAlignment="Stretch"
+                Click="NeutralButton_Click"
+                Content="Set neutral pose"
+                Style="{ThemeResource AccentButtonStyle}" />
+            <Button
+                x:Name="PauseButton"
+                Grid.Column="1"
+                HorizontalAlignment="Stretch"
+                Click="PauseButton_Click"
+                Content="Pause" />
+        </Grid>
+    </Grid>
+</Window>

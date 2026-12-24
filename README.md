@@ -40,3 +40,11 @@ Takes webcam photos and asks a Gemma vision model, running on a llama.cpp server
 ## Privacy
 
 Photos and labels are saved in `data/`, which git ignores. The labeling tool sends photos to the server address you give it, so use one you trust.
+
+## Windows app
+
+Early version with made-up posture data. Needs the .NET 10 SDK.
+
+```powershell
+dotnet run --project app\Unslouch
+```

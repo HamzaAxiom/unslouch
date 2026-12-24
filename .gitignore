@@ -7,3 +7,7 @@ models/
 # Python
 .venv/
 __pycache__/
+
+# C# build output
+bin/
+obj/
