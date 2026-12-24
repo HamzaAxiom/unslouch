@@ -15,7 +15,7 @@ public class FakePostureSource
         ([], 5),
         ([Posture.LateralLean, Posture.ShoulderAsymmetry], 8),
         ([Posture.SlouchingDown], 8),
-        ([Posture.ForwardTorsoLean], 8),
+        ([Posture.ForwardTorsoLean], 100), // long enough to trigger the reminders
     ];
 
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
@@ -49,6 +49,8 @@ public class FakePostureSource
         _timer.Stop();
         Changed?.Invoke();
     }
+
+    public void CountReminder() => Today = Today with { Reminders = Today.Reminders + 1 };
 
     /// <summary>Pretends the current pose is now neutral, by restarting the loop.</summary>
     public void SetNeutral()

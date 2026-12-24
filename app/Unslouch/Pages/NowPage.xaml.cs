@@ -50,7 +50,7 @@ public sealed partial class NowPage : Page
         PostureReading reading = _source.Latest;
         bool good = reading.Active.Count == 0;
         Show(
-            good ? "Sitting well" : Describe(reading.Active),
+            reading.Describe(),
             $"Held for {FormatDuration(reading.Duration)}",
             good ? GoodIcon : WarningIcon);
     }
@@ -82,21 +82,6 @@ public sealed partial class NowPage : Page
         {
             _source.Pause();
         }
-    }
-
-    /// <summary>For example "Leaning sideways, uneven shoulders".</summary>
-    private static string Describe(IReadOnlyList<Posture> postures)
-    {
-        string text = string.Join(", ", postures.Select(posture => posture switch
-        {
-            Posture.ForwardHead => "head forward",
-            Posture.ForwardTorsoLean => "leaning in",
-            Posture.SlouchingDown => "slouching down",
-            Posture.LateralLean => "leaning sideways",
-            Posture.ShoulderAsymmetry => "uneven shoulders",
-            _ => posture.ToString(),
-        }));
-        return char.ToUpper(text[0]) + text[1..];
     }
 
     private static string FormatHours(TimeSpan time) => $"{(int)time.TotalHours} h {time.Minutes} min";
