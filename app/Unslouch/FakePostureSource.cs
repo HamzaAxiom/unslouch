@@ -22,7 +22,12 @@ public class FakePostureSource
     private int _step;
     private int _seconds;
 
-    public event Action<PostureReading>? ReadingReceived;
+    /// <summary>Raised after every update, pause and resume.</summary>
+    public event Action? Changed;
+
+    public PostureReading Latest => new(Script[_step].Active, TimeSpan.FromSeconds(_seconds));
+
+    public bool IsPaused => !_timer.IsEnabled;
 
     public FakePostureSource()
     {
@@ -31,18 +36,22 @@ public class FakePostureSource
 
     public void Start()
     {
-        Send();
         _timer.Start();
+        Changed?.Invoke();
     }
 
-    public void Stop() => _timer.Stop();
+    public void Pause()
+    {
+        _timer.Stop();
+        Changed?.Invoke();
+    }
 
     /// <summary>Pretends the current pose is now neutral, by restarting the loop.</summary>
     public void SetNeutral()
     {
         _step = 0;
         _seconds = 0;
-        Send();
+        Changed?.Invoke();
     }
 
     private void Advance()
@@ -53,9 +62,6 @@ public class FakePostureSource
             _step = (_step + 1) % Script.Length;
             _seconds = 0;
         }
-        Send();
+        Changed?.Invoke();
     }
-
-    private void Send() =>
-        ReadingReceived?.Invoke(new PostureReading(Script[_step].Active, TimeSpan.FromSeconds(_seconds)));
 }

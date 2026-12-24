@@ -1,15 +1,13 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
-using Windows.UI.ViewManagement;
+using Microsoft.UI.Xaml.Controls;
+using Unslouch.Pages;
 
 namespace Unslouch;
 
-/// <summary>Shows the current posture. The layout is in MainWindow.xaml.</summary>
+/// <summary>The window frame: title bar, menu, and the page you picked.</summary>
 public sealed partial class MainWindow : Window
 {
-    private readonly FakePostureSource _source = new();
-    private bool _paused;
-
     public MainWindow()
     {
         InitializeComponent();
@@ -18,92 +16,49 @@ public sealed partial class MainWindow : Window
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
 
-        Root.Loaded += (_, _) => SetWindowSize(width: 460, height: 620);
-        Closed += (_, _) => _source.Stop();
-
-        _source.ReadingReceived += ShowReading;
-        _source.Start();
+        Root.Loaded += (_, _) => SetWindowSize(width: 1100, height: 720);
+        Menu.SelectedItem = NowItem;
     }
 
-    private void ShowReading(PostureReading reading)
-    {
-        bool good = reading.Active.Count == 0;
-        string status = good ? "Sitting well" : Describe(reading.Active);
+    // The menu button lives in the title bar, so it never covers the page.
+    private void AppTitleBar_PaneToggleRequested(TitleBar sender, object args) =>
+        Menu.IsPaneOpen = !Menu.IsPaneOpen;
 
-        // Only touch the text when it changes, so screen readers do not repeat it.
-        if (StatusText.Text != status)
+    private void Menu_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
+    {
+        if (args.SelectedItemContainer?.Tag is not string name)
         {
-            StatusText.Text = status;
+            return;
         }
-        DetailText.Text = $"for {FormatDuration(reading.Duration)}";
-        ShowIcon(good ? GoodIcon : WarningIcon);
-    }
-
-    private void NeutralButton_Click(object sender, RoutedEventArgs e) => _source.SetNeutral();
-
-    private void PauseButton_Click(object sender, RoutedEventArgs e)
-    {
-        _paused = !_paused;
-        PauseButton.Content = _paused ? "Resume" : "Pause";
-        NeutralButton.IsEnabled = !_paused;
-
-        if (_paused)
+        if (name == "Now")
         {
-            _source.Stop();
-            StatusText.Text = "Paused";
-            DetailText.Text = "Your posture is not being checked";
-            ShowIcon(PausedIcon);
+            PageFrame.Navigate(typeof(NowPage));
         }
         else
         {
-            _source.Start();
+            PageFrame.Navigate(typeof(ComingSoonPage), name);
         }
     }
-
-    private void ShowIcon(UIElement visibleIcon)
-    {
-        foreach (UIElement icon in new UIElement[] { GoodIcon, WarningIcon, PausedIcon })
-        {
-            icon.Visibility = icon == visibleIcon ? Visibility.Visible : Visibility.Collapsed;
-        }
-    }
-
-    /// <summary>For example "Leaning sideways, uneven shoulders".</summary>
-    private static string Describe(IReadOnlyList<Posture> postures)
-    {
-        string text = string.Join(", ", postures.Select(posture => posture switch
-        {
-            Posture.ForwardHead => "head forward",
-            Posture.ForwardTorsoLean => "leaning in",
-            Posture.SlouchingDown => "slouching down",
-            Posture.LateralLean => "leaning sideways",
-            Posture.ShoulderAsymmetry => "uneven shoulders",
-            _ => posture.ToString(),
-        }));
-        return char.ToUpper(text[0]) + text[1..];
-    }
-
-    private static string FormatDuration(TimeSpan time) =>
-        time.TotalMinutes < 1 ? $"{time.Seconds} s" : $"{(int)time.TotalMinutes} min {time.Seconds} s";
 
     /// <summary>
-    /// Window sizes are in real pixels, so multiply by the screen's scaling.
-    /// Also make room for the "Text size" setting in Windows, without outgrowing the screen.
+    /// Centers the window. Sizes are in real pixels, so multiply by the screen's scaling,
+    /// and never grow larger than the screen.
     /// </summary>
     private void SetWindowSize(int width, int height)
     {
-        double textScale = new UISettings().TextScaleFactor;
-        StatusArea.MinHeight = 76 * textScale; // two lines of status text
-
         double scale = Root.XamlRoot.RasterizationScale;
-        double roomy = scale * Math.Min(textScale, 1.3);
         var screen = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Nearest).WorkArea;
-        AppWindow.Resize(new(
-            Math.Min((int)(width * roomy), screen.Width),
-            Math.Min((int)(height * roomy), screen.Height)));
+        int w = Math.Min((int)(width * scale), screen.Width);
+        int h = Math.Min((int)(height * scale), screen.Height);
+        AppWindow.MoveAndResize(new(
+            screen.X + (screen.Width - w) / 2,
+            screen.Y + (screen.Height - h) / 2,
+            w,
+            h));
+
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
-            presenter.PreferredMinimumWidth = (int)(360 * scale);
+            presenter.PreferredMinimumWidth = (int)(480 * scale);
             presenter.PreferredMinimumHeight = (int)(480 * scale);
         }
     }
