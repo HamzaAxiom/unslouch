@@ -29,6 +29,7 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        History.AddDemoHistory(DateOnly.FromDateTime(DateTime.Now));
         // First in line, so pages and reminders always see history that is up to date.
         Posture.Changed += RecordHistory;
         Reminders = new ReminderService(Posture, History);

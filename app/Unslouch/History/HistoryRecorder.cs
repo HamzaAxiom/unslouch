@@ -68,14 +68,7 @@ public sealed class HistoryRecorder : IDisposable
     public List<Segment> ReadDay(DateOnly day)
     {
         (DateTimeOffset from, DateTimeOffset to) = LimitsOf(day);
-        List<Segment> segments = _store.ReadSegments(from, to);
-        if (_current is not null && _current.End > from && _current.Start < to)
-        {
-            // The database may hold an older copy of the current segment.
-            segments.RemoveAll(segment => segment.Id == _current.Id);
-            segments.Add(_current);
-        }
-        return segments
+        return Read(from, to)
             .Select(segment => segment with
             {
                 Start = segment.Start < from ? from : segment.Start,
@@ -94,6 +87,19 @@ public sealed class HistoryRecorder : IDisposable
             _store.CountReminders(from, to));
     }
 
+    /// <summary>Compares your last 7 days with your first 7, over everything saved.</summary>
+    public TrendReport ReadTrends(DateOnly today) =>
+        TrendReport.Build(Read(DateTimeOffset.MinValue, DateTimeOffset.MaxValue), _store.ReadReminderTimes(), today);
+
+    /// <summary>Only for the demo file. See <see cref="DemoHistory"/>.</summary>
+    public void AddDemoHistory(DateOnly today)
+    {
+        if (IsSaving)
+        {
+            TryToSave(() => DemoHistory.Fill(_store, today));
+        }
+    }
+
     /// <summary>Saves what is still open. Call this when the app closes.</summary>
     public void Finish(DateTimeOffset now)
     {
@@ -105,6 +111,19 @@ public sealed class HistoryRecorder : IDisposable
     }
 
     public void Dispose() => _store.Dispose();
+
+    /// <summary>Saved segments plus the current one, oldest first.</summary>
+    private List<Segment> Read(DateTimeOffset from, DateTimeOffset to)
+    {
+        List<Segment> segments = _store.ReadSegments(from, to);
+        if (_current is not null && _current.End > from && _current.Start < to)
+        {
+            // The database may hold an older copy of the current segment.
+            segments.RemoveAll(segment => segment.Id == _current.Id);
+            segments.Add(_current);
+        }
+        return segments;
+    }
 
     private static TimeSpan Total(IEnumerable<Segment> segments) =>
         segments.Aggregate(TimeSpan.Zero, (sum, segment) => sum + segment.Length);

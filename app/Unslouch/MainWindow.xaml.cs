@@ -26,25 +26,17 @@ public sealed partial class MainWindow : Window
 
     private void Menu_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
-        if (args.SelectedItemContainer?.Tag is not string name)
+        Type? page = args.SelectedItemContainer?.Tag switch
         {
-            return;
-        }
-        if (name == "Now")
+            "Now" => typeof(NowPage),
+            "History" => typeof(HistoryPage),
+            "Trends" => typeof(TrendsPage),
+            "Reminders" => typeof(RemindersPage),
+            _ => null,
+        };
+        if (page is not null)
         {
-            PageFrame.Navigate(typeof(NowPage));
-        }
-        else if (name == "History")
-        {
-            PageFrame.Navigate(typeof(HistoryPage));
-        }
-        else if (name == "Reminders")
-        {
-            PageFrame.Navigate(typeof(RemindersPage));
-        }
-        else
-        {
-            PageFrame.Navigate(typeof(ComingSoonPage), name);
+            PageFrame.Navigate(page);
         }
     }
 

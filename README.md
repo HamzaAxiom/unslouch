@@ -41,7 +41,7 @@ Takes webcam photos and asks a Gemma vision model, running on a llama.cpp server
 
 Photos and labels are saved in `data/`, which git ignores. The labeling tool sends photos to the server address you give it, so use one you trust.
 
-The Windows app saves posture names and times, never images, in `%LOCALAPPDATA%\Unslouch`. Nothing is sent anywhere. While the app uses made-up data, that history goes to `history-demo.db`; delete the file with the app closed to start over.
+The Windows app saves posture names and times, never images, in `%LOCALAPPDATA%\Unslouch`. Nothing is sent anywhere. While the app uses made-up data, that history goes to `history-demo.db`, which the app first fills with 30 made-up days.
 
 ## Windows app
 

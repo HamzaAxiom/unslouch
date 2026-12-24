@@ -100,6 +100,27 @@ public sealed class HistoryStore : IDisposable
         return Convert.ToInt32(query.ExecuteScalar());
     }
 
+    /// <summary>When each notification was shown, oldest first.</summary>
+    public List<DateTimeOffset> ReadReminderTimes()
+    {
+        using SqliteCommand query = Query("SELECT at_ms FROM reminders WHERE kind = 'Notification' ORDER BY at_ms");
+        using SqliteDataReader row = query.ExecuteReader();
+        var times = new List<DateTimeOffset>();
+        while (row.Read())
+        {
+            times.Add(DateTimeOffset.FromUnixTimeMilliseconds(row.GetInt64(0)));
+        }
+        return times;
+    }
+
+    /// <summary>Saves many changes together, which is much faster. If one fails, none are kept.</summary>
+    public void InOneGo(Action changes)
+    {
+        using SqliteTransaction transaction = _db.BeginTransaction();
+        changes();
+        transaction.Commit();
+    }
+
     public void Dispose() => _db.Dispose();
 
     private static long Ms(DateTimeOffset time) => time.ToUnixTimeMilliseconds();

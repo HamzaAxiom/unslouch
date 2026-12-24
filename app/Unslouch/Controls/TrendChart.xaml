@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Unslouch.Controls.TrendChart"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    ActualThemeChanged="TrendChart_ActualThemeChanged">
+
+    <Grid ColumnSpacing="8" RowSpacing="4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Invisible, but makes this column as wide as the widest percent label -->
+        <TextBlock
+            AutomationProperties.AccessibilityView="Raw"
+            Opacity="0"
+            Text="100%" />
+
+        <!-- The code draws in these three. The margin leaves room for the "100%" and "0%" labels. -->
+        <Canvas x:Name="PercentLabels" Margin="0,16" Height="200" />
+        <Canvas
+            x:Name="Plot"
+            Grid.Column="1"
+            Height="200"
+            Margin="0,16"
+            SizeChanged="Plot_SizeChanged" />
+        <Canvas x:Name="DateLabels" Grid.Row="1" Grid.Column="1" />
+
+        <!-- The code also copies its colors from these samples -->
+        <StackPanel
+            Grid.Row="2"
+            Grid.ColumnSpan="2"
+            Margin="0,8,0,0"
+            Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Line
+                    x:Name="DaySample"
+                    VerticalAlignment="Center"
+                    Stroke="{ThemeResource SystemFillColorSuccessBrush}"
+                    StrokeThickness="3"
+                    X2="24" />
+                <TextBlock Text="Sitting well each day" />
+            </StackPanel>
+            <StackPanel
+                x:Name="FirstWeekLegend"
+                Orientation="Horizontal"
+                Spacing="8">
+                <Line
+                    x:Name="FirstWeekSample"
+                    VerticalAlignment="Center"
+                    Stroke="{ThemeResource TextFillColorSecondaryBrush}"
+                    StrokeDashArray="3,2"
+                    StrokeThickness="2"
+                    X2="24" />
+                <TextBlock x:Name="FirstWeekText" />
+            </StackPanel>
+            <Line
+                x:Name="GridSample"
+                Stroke="{ThemeResource DividerStrokeColorDefaultBrush}"
+                Visibility="Collapsed" />
+        </StackPanel>
+    </Grid>
+</UserControl>

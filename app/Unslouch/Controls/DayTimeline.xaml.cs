@@ -2,7 +2,6 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Shapes;
 using Unslouch.History;
-using Windows.Foundation;
 
 namespace Unslouch.Controls;
 
@@ -10,7 +9,6 @@ namespace Unslouch.Controls;
 public sealed partial class DayTimeline : UserControl
 {
     private const double BarHeight = 48;
-    private const double LabelGap = 16;
 
     private IReadOnlyList<Segment> _segments = [];
 
@@ -54,42 +52,11 @@ public sealed partial class DayTimeline : UserControl
             Canvas.SetTop(bar, BarHeight - bar.Height);
             Bars.Children.Add(bar);
         }
-        DrawHours(timeline, columns);
-    }
-
-    /// <summary>Labels every hour, or every few hours if they would not fit.</summary>
-    private void DrawHours(Timeline timeline, double width)
-    {
-        double hours = (timeline.To - timeline.From).TotalHours;
-        foreach (int step in new[] { 1, 2, 3, 4, 6, 12, 24 })
-        {
-            var labels = new List<(TextBlock Text, double Left, Size Size)>();
-            bool fits = true;
-            double previousEnd = double.NegativeInfinity;
-            for (int hour = 0; hour <= hours; hour += step)
-            {
-                var text = new TextBlock { Text = timeline.From.AddHours(hour).ToLocalTime().ToString("t") };
-                text.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-                Size size = text.DesiredSize;
-
-                // Centered under its hour, but kept inside the edges.
-                double left = Math.Clamp(width * hour / hours - size.Width / 2, 0, Math.Max(0, width - size.Width));
-                fits &= left >= previousEnd + LabelGap;
-                previousEnd = left + size.Width;
-                labels.Add((text, left, size));
-            }
-            if (!fits && step < 24)
-            {
-                continue;
-            }
-
-            foreach ((TextBlock text, double left, _) in labels)
-            {
-                Canvas.SetLeft(text, left);
-                HourLabels.Children.Add(text);
-            }
-            HourLabels.Height = labels.Max(label => label.Size.Height);
-            return;
-        }
+        AxisLabels.Draw(
+            HourLabels,
+            columns,
+            (int)Math.Round((timeline.To - timeline.From).TotalHours),
+            [1, 2, 3, 4, 6, 12, 24],
+            hour => timeline.From.AddHours(hour).ToLocalTime().ToString("t"));
     }
 }
