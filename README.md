@@ -35,7 +35,9 @@ Takes webcam photos and asks a Gemma vision model, running on a llama.cpp server
 .venv\Scripts\python training\auto_label.py --server http://HOST:8080
 ```
 
-`N` saves your neutral pose, `Space` starts or pauses, `Q` quits. Gemma's labels are suggestions and need checking.
+Press `N` first to save your neutral pose, because Gemma compares every photo with it. Then `Space` starts or pauses and `Q` quits.
+
+For each posture, Gemma gives its evidence, an answer, how severe it is and how sure it is. These labels are suggestions and need checking.
 
 ## Privacy
 
