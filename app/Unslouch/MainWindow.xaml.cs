@@ -1,6 +1,7 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Navigation;
 using Unslouch.Pages;
 
 namespace Unslouch;
@@ -17,7 +18,7 @@ public sealed partial class MainWindow : Window
         SetTitleBar(AppTitleBar);
 
         Root.Loaded += (_, _) => SetWindowSize(width: 1100, height: 720);
-        Menu.SelectedItem = NowItem;
+        Menu.SelectedItem = SetupSettings.Load().IsDone ? NowItem : SetupItem;
     }
 
     // The menu button lives in the title bar, so it never covers the page.
@@ -32,11 +33,21 @@ public sealed partial class MainWindow : Window
             "History" => typeof(HistoryPage),
             "Trends" => typeof(TrendsPage),
             "Reminders" => typeof(RemindersPage),
+            "Setup" => typeof(SetupPage),
             _ => null,
         };
-        if (page is not null)
+        if (page is not null && page != PageFrame.CurrentSourcePageType)
         {
             PageFrame.Navigate(page);
+        }
+    }
+
+    // The setup page can open the Now page by itself. Then the menu must follow.
+    private void PageFrame_Navigated(object sender, NavigationEventArgs e)
+    {
+        if (e.SourcePageType == typeof(NowPage))
+        {
+            Menu.SelectedItem = NowItem;
         }
     }
 

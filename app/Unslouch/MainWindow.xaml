@@ -53,9 +53,19 @@
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.MenuItems>
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem x:Name="SetupItem" Content="Camera setup" Tag="Setup">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE713;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.FooterMenuItems>
 
             <!-- The chosen page is shown here -->
-            <Frame x:Name="PageFrame" IsNavigationStackEnabled="False" />
+            <Frame
+                x:Name="PageFrame"
+                IsNavigationStackEnabled="False"
+                Navigated="PageFrame_Navigated" />
         </NavigationView>
     </Grid>
 </Window>

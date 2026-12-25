@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 namespace Unslouch.Reminders;
 
 /// <summary>What you chose on the Reminders page. Saved as a small JSON file.</summary>
@@ -28,20 +26,12 @@ public class ReminderSettings
     /// <summary>Also works across midnight, such as 20:00 to 08:00.</summary>
     public bool IsQuietAt(TimeOnly time) => QuietHoursOn && time.IsBetween(QuietFrom, QuietTo);
 
-    private static string FilePath => AppFolder.PathTo("reminders.json");
+    private const string FileName = "reminders.json";
 
     /// <summary>Falls back to the defaults if the file is missing or damaged.</summary>
     public static ReminderSettings Load()
     {
-        ReminderSettings settings;
-        try
-        {
-            settings = JsonSerializer.Deserialize<ReminderSettings>(File.ReadAllText(FilePath)) ?? new();
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
-        {
-            settings = new();
-        }
+        ReminderSettings settings = JsonFile.Load<ReminderSettings>(FileName);
         settings.NotificationSeconds = Math.Clamp(settings.NotificationSeconds, MinSeconds, MaxSeconds);
         settings.BeepExtraSeconds = Math.Clamp(settings.BeepExtraSeconds, MinSeconds, MaxSeconds);
         settings.BreakExtraSeconds = Math.Clamp(settings.BreakExtraSeconds, MinSeconds, MaxSeconds);
@@ -50,17 +40,5 @@ public class ReminderSettings
     }
 
     /// <summary>Returns false if the file could not be written.</summary>
-    public bool Save()
-    {
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(this));
-            return true;
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            return false;
-        }
-    }
+    public bool Save() => JsonFile.Save(FileName, this);
 }

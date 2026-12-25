@@ -51,4 +51,6 @@ Early version with made-up posture data. Needs the .NET 10 SDK.
 dotnet run --project app\Unslouch
 ```
 
+The first time, it opens on the camera setup. That page only lists your cameras for now, and does not turn one on.
+
 Closing the window hides the app in the tray, next to the clock. Click its icon for your status, or right-click it to quit. Quit before building again, because Windows locks the file of a running app.
