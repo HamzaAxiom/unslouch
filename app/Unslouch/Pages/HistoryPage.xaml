@@ -14,7 +14,6 @@
                     AutomationProperties.HeadingLevel="Level1"
                     Style="{ThemeResource TitleTextBlockStyle}"
                     Text="History" />
-                <TextBlock Style="{StaticResource QuietTextStyle}" Text="Made-up demo data" />
             </StackPanel>
 
             <StackPanel Orientation="Horizontal" Spacing="8">

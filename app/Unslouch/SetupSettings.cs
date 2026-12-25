@@ -1,16 +1,21 @@
+using System.Text.Json.Serialization;
+
 namespace Unslouch;
 
 /// <summary>What you chose on the Camera setup page. Saved as a small JSON file.</summary>
 public class SetupSettings
 {
-    // Made-up data has its own file, so the real setup is asked for once the camera works.
-    private const string FileName = "setup-demo.json";
+    private const string FileName = "setup.json";
 
     /// <summary>Null until you pick one or finish the setup.</summary>
     public string? CameraId { get; set; }
 
+    /// <summary>The measurements of your neutral pose, as the service sent them. No picture.</summary>
+    public Dictionary<string, double>? Neutral { get; set; }
+
     /// <summary>Until this is true, the app opens on the Camera setup page.</summary>
-    public bool IsDone { get; set; }
+    [JsonIgnore]
+    public bool IsDone => Neutral is not null;
 
     public static SetupSettings Load() => JsonFile.Load<SetupSettings>(FileName);
 

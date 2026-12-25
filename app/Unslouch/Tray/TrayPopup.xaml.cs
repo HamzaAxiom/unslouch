@@ -20,7 +20,7 @@ public sealed partial class TrayPopup : Window
     // front, and then counts as a click. Without a short wait it would open again right away.
     private static readonly TimeSpan IgnoreClicksFor = TimeSpan.FromMilliseconds(300);
 
-    private readonly FakePostureSource _source = App.Posture;
+    private readonly PostureSource _source = App.Posture;
     private readonly Stopwatch _sinceChange = Stopwatch.StartNew();
     private readonly FrontWatcher _front;
     private RectInt32? _icon;
@@ -83,19 +83,17 @@ public sealed partial class TrayPopup : Window
 
     private void Refresh()
     {
-        bool paused = _source.IsPaused;
-        PostureReading reading = _source.Latest;
-        StatusText.Text = paused ? "Paused" : reading.Describe();
-        DetailText.Text = paused ? "Your posture is not being checked" : $"Held for {TimeText.Duration(reading.Duration)}";
-        PauseButton.Content = paused ? "Resume" : "Pause";
+        PostureStatus status = _source.Status;
+        StatusText.Text = status.Title;
+        DetailText.Text = status.Detail;
+        PauseButton.Content = _source.IsPaused ? "Resume" : "Pause";
 
         DaySummary today = App.History.Summarize(DateOnly.FromDateTime(DateTime.Now));
         TodayText.Text = $"Sitting well today: {TimeText.Duration(today.SittingWell)}";
 
-        bool good = reading.Active.Count == 0;
-        ShowIf(GoodIcon, !paused && good);
-        ShowIf(WarningIcon, !paused && !good);
-        ShowIf(PausedIcon, paused);
+        ShowIf(GoodIcon, status.IsGood);
+        ShowIf(WarningIcon, status.IsBad);
+        ShowIf(PausedIcon, status.Reading is null);
 
         static void ShowIf(UIElement icon, bool show) =>
             icon.Visibility = show ? Visibility.Visible : Visibility.Collapsed;

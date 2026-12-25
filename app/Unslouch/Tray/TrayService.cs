@@ -3,7 +3,7 @@ namespace Unslouch.Tray;
 /// <summary>Keeps the tray icon up to date, and opens its popup and menu.</summary>
 public sealed class TrayService : IDisposable
 {
-    private readonly FakePostureSource _source;
+    private readonly PostureSource _source;
     private readonly TrayIcon _icon = new();
     private readonly TrayPopup _popup = new();
 
@@ -11,7 +11,7 @@ public sealed class TrayService : IDisposable
 
     public event Action? QuitRequested;
 
-    public TrayService(FakePostureSource source)
+    public TrayService(PostureSource source)
     {
         _source = source;
         _source.Changed += Refresh;
@@ -33,12 +33,12 @@ public sealed class TrayService : IDisposable
 
     private void Refresh()
     {
-        PostureReading reading = _source.Latest;
+        PostureStatus status = _source.Status;
         TrayState state =
-            _source.IsPaused ? TrayState.Paused
-            : reading.Active.Count == 0 ? TrayState.Good
-            : TrayState.Bad;
-        _icon.Update(state, $"Unslouch: {(_source.IsPaused ? "Paused" : reading.Describe())}");
+            status.IsGood ? TrayState.Good
+            : status.IsBad ? TrayState.Bad
+            : TrayState.Paused;
+        _icon.Update(state, $"Unslouch: {status.Title}");
     }
 
     private void ShowMenu()

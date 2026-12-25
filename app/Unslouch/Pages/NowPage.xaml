@@ -2,7 +2,8 @@
 <Page
     x:Class="Unslouch.Pages.NowPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Unslouch.Controls">
 
     <Page.Resources>
         <!-- Lets long button text wrap instead of being cut off -->
@@ -51,10 +52,6 @@
                     AutomationProperties.HeadingLevel="Level1"
                     Style="{ThemeResource TitleTextBlockStyle}"
                     Text="Now" />
-                <TextBlock
-                    x:Name="DemoNote"
-                    Style="{StaticResource QuietTextStyle}"
-                    Text="Made-up demo data" />
                 <InfoBar
                     x:Name="NotSavingMessage"
                     Title="History is not being saved"
@@ -62,25 +59,18 @@
                     IsClosable="False"
                     Message="Unslouch may already be open in another window, or the disk may be full."
                     Severity="Warning" />
+                <InfoBar
+                    x:Name="NeutralFailedMessage"
+                    Title="Your neutral pose was not changed"
+                    Margin="0,8,0,0"
+                    Message="Your head and both shoulders must be in the picture."
+                    Severity="Warning" />
             </StackPanel>
 
-            <!-- The camera picture will go here -->
-            <Border
+            <controls:CameraPreview
                 x:Name="Preview"
                 Grid.Row="1"
-                MinHeight="320"
-                Style="{StaticResource CardStyle}">
-                <StackPanel VerticalAlignment="Center" Spacing="8">
-                    <FontIcon
-                        FontSize="32"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        Glyph="&#xE714;" />
-                    <TextBlock
-                        Text="Camera not connected yet"
-                        TextAlignment="Center"
-                        TextWrapping="Wrap" />
-                </StackPanel>
-            </Border>
+                VerticalAlignment="Top" />
 
             <StackPanel
                 x:Name="Cards"

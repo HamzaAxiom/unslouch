@@ -10,7 +10,7 @@ using Unslouch.Tray;
 namespace Unslouch;
 
 /// <summary>
-/// Where the program starts. It opens the main window and starts the posture data. Closing
+/// Where the program starts. It opens the main window and starts checking your posture. Closing
 /// the window only hides it. The app keeps running in the tray until you quit there.
 /// </summary>
 public partial class App : Application
@@ -21,13 +21,9 @@ public partial class App : Application
     private bool _quitting;
 
     /// <summary>Shared by all pages, and keeps running when you switch between them.</summary>
-    public static FakePostureSource Posture { get; } = new();
+    public static PostureSource Posture { get; } = new();
 
-    /// <summary>
-    /// Made-up postures are saved in their own file, so they never mix with your real
-    /// history. Real data will use "history.db".
-    /// </summary>
-    public static HistoryRecorder History { get; } = new(AppFolder.PathTo("history-demo.db"));
+    public static HistoryRecorder History { get; } = new(AppFolder.PathTo("history.db"));
 
     public static ReminderService Reminders { get; private set; } = null!;
 
@@ -48,11 +44,10 @@ public partial class App : Application
             return;
         }
 
-        History.AddDemoHistory(DateOnly.FromDateTime(DateTime.Now));
         // First in line, so pages and reminders always see history that is up to date.
         Posture.Changed += RecordHistory;
         Reminders = new ReminderService(Posture, History);
-        Posture.Start();
+        Posture.Open();
 
         _window = new MainWindow();
         _tray = new TrayService(Posture);
@@ -75,7 +70,7 @@ public partial class App : Application
         {
             _tray.Dispose();
             Posture.Changed -= RecordHistory;
-            Posture.Pause();
+            Posture.Dispose();
             Reminders.Dispose();
             History.Finish(DateTimeOffset.Now);
             History.Dispose();
@@ -108,10 +103,22 @@ public partial class App : Application
         }
     }
 
-    private static void RecordHistory() => History.Record(
-        Posture.IsPaused ? SegmentKind.Paused : SegmentKind.Tracked,
-        Posture.IsPaused ? [] : Posture.Latest.Active,
-        DateTimeOffset.Now);
+    private static void RecordHistory()
+    {
+        if (Posture.Status.Reading is { } reading)
+        {
+            History.Record(SegmentKind.Tracked, reading.Active, DateTimeOffset.Now);
+        }
+        else if (Posture.IsPaused && Posture.Setup.IsDone)
+        {
+            History.Record(SegmentKind.Paused, [], DateTimeOffset.Now);
+        }
+        else
+        {
+            // Nobody in view, or no camera. That time counts as nothing, not as sitting well.
+            History.Finish(DateTimeOffset.Now);
+        }
+    }
 
     private void ShowWindow()
     {

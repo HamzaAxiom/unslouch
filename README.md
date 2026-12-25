@@ -2,7 +2,7 @@
 
 A Windows app that will use your laptop's front webcam to notice when you have been sitting badly for a while, and remind you.
 
-**Status:** early development. The live pose view, the labeling tool and most of the Windows app work, but the app still shows made-up postures. Posture detection is not built yet. See [PLAN.md](PLAN.md).
+**Status:** early development. The Windows app checks your real posture, but the model has only seen a few photos, so expect wrong answers. See [PLAN.md](PLAN.md).
 
 Unslouch is not a medical tool.
 
@@ -57,16 +57,18 @@ It hides each photo in turn, trains on the others and shows how often the answer
 
 Your neutral photo and the photos you accept are saved with their labels in `data/`, which git ignores. The labeling tool sends every photo you take to the server address you give it, so use one you trust.
 
-The Windows app saves posture names and times, never images, in `%LOCALAPPDATA%\Unslouch`. Nothing is sent anywhere. While the app uses made-up data, that history goes to `history-demo.db`, which the app first fills with 30 made-up days.
+The Windows app saves posture names, times and the measurements of your neutral pose in `%LOCALAPPDATA%\Unslouch`, never images. Nothing is sent anywhere.
 
 ## Windows app
 
-Early version with made-up posture data. Needs the .NET 10 SDK.
+Needs the .NET 10 SDK, the Python setup above and a trained model.
 
 ```powershell
 dotnet run --project app\Unslouch
 ```
 
-The first time, it opens on the camera setup. That page only lists your cameras for now, and does not turn one on.
+The first time, it opens on the camera setup. The camera turns on when you press Start there, and after that whenever Unslouch runs. Pause turns it off.
+
+The app starts `service/server.py` in the background. That program owns the camera and stops together with the app. If something does not work, look in `%LOCALAPPDATA%\Unslouch\service.log`.
 
 Closing the window hides the app in the tray, next to the clock. Click its icon for your status, or right-click it to quit. Quit before building again, because Windows locks the file of a running app.

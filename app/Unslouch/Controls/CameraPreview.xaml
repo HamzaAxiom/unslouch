@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Unslouch.Controls.CameraPreview"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Border MinHeight="320" Style="{StaticResource CardStyle}">
+        <Grid>
+            <Image
+                x:Name="Picture"
+                AutomationProperties.Name="Live camera picture"
+                Stretch="Uniform" />
+            <StackPanel
+                x:Name="Placeholder"
+                VerticalAlignment="Center"
+                Spacing="8">
+                <FontIcon
+                    FontSize="32"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Glyph="&#xE714;" />
+                <TextBlock
+                    x:Name="PlaceholderText"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

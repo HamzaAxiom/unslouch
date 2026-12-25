@@ -91,16 +91,7 @@ public sealed class HistoryRecorder : IDisposable
     public TrendReport ReadTrends(DateOnly today) =>
         TrendReport.Build(Read(DateTimeOffset.MinValue, DateTimeOffset.MaxValue), _store.ReadReminderTimes(), today);
 
-    /// <summary>Only for the demo file. See <see cref="DemoHistory"/>.</summary>
-    public void AddDemoHistory(DateOnly today)
-    {
-        if (IsSaving)
-        {
-            TryToSave(() => DemoHistory.Fill(_store, today));
-        }
-    }
-
-    /// <summary>Saves what is still open. Call this when the app closes.</summary>
+    /// <summary>Saves what is still open. Call this when checking stops, or the app closes.</summary>
     public void Finish(DateTimeOffset now)
     {
         if (_current is { Kind: SegmentKind.Paused } && now > _current.End)
@@ -108,6 +99,7 @@ public sealed class HistoryRecorder : IDisposable
             _current = _current with { End = now };
         }
         SaveCurrent();
+        _current = null;
     }
 
     public void Dispose() => _store.Dispose();

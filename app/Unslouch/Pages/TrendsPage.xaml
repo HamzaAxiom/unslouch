@@ -13,7 +13,6 @@
                     AutomationProperties.HeadingLevel="Level1"
                     Style="{ThemeResource TitleTextBlockStyle}"
                     Text="Trends" />
-                <TextBlock Style="{StaticResource QuietTextStyle}" Text="Made-up demo data" />
             </StackPanel>
 
             <StackPanel Spacing="4">

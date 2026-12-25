@@ -19,13 +19,13 @@ public sealed partial class ScreenBreak : Window
 {
     private static readonly TimeSpan SitWellFor = TimeSpan.FromSeconds(5);
 
-    private readonly FakePostureSource _source;
+    private readonly PostureSource _source;
     private readonly Stopwatch _open = Stopwatch.StartNew();
     private readonly FrontWatcher _front;
 
     public event Action? PauseRequested;
 
-    public ScreenBreak(FakePostureSource source)
+    public ScreenBreak(PostureSource source)
     {
         InitializeComponent();
         _source = source;
@@ -67,19 +67,18 @@ public sealed partial class ScreenBreak : Window
     /// <summary>Only counts time since the break started.</summary>
     private TimeSpan WellFor()
     {
-        PostureReading reading = _source.Latest;
-        if (reading.Active.Count > 0)
+        if (!_source.Status.IsGood)
         {
             return TimeSpan.Zero;
         }
+        PostureReading reading = _source.Status.Reading!;
         return reading.Duration < _open.Elapsed ? reading.Duration : _open.Elapsed;
     }
 
     private void ShowProgress()
     {
-        PostureReading reading = _source.Latest;
-        bool good = reading.Active.Count == 0;
-        string status = _source.IsPaused ? "Paused" : reading.Describe();
+        bool good = _source.Status.IsGood;
+        string status = _source.Status.Title;
         // Only touch the text when it changes, so screen readers do not repeat it.
         if (StatusText.Text != status)
         {

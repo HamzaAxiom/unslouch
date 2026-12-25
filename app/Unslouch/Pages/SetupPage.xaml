@@ -35,23 +35,7 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- The camera picture will go here -->
-            <Border
-                x:Name="Preview"
-                MinHeight="320"
-                VerticalAlignment="Top"
-                Style="{StaticResource CardStyle}">
-                <StackPanel VerticalAlignment="Center">
-                    <controls:PoseFigure
-                        Width="220"
-                        Height="220"
-                        Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                    <TextBlock
-                        Style="{StaticResource QuietTextStyle}"
-                        Text="Camera not connected yet"
-                        TextAlignment="Center" />
-                </StackPanel>
-            </Border>
+            <controls:CameraPreview x:Name="Preview" VerticalAlignment="Top" />
 
             <StackPanel
                 x:Name="Steps"
@@ -63,9 +47,8 @@
                         Style="{ThemeResource TitleTextBlockStyle}"
                         Text="Set your neutral pose"
                         TextWrapping="Wrap" />
-                    <TextBlock Style="{StaticResource QuietTextStyle}" Text="Made-up demo data" />
                 </StackPanel>
-                <TextBlock Text="Sit the way you want to sit: upright and comfortable. Unslouch compares your posture with this pose." TextWrapping="Wrap" />
+                <TextBlock Text="Sit the way you want to sit: upright and comfortable. Unslouch compares your posture with this pose. The camera turns on when you press Start." TextWrapping="Wrap" />
 
                 <ComboBox
                     x:Name="CameraBox"
@@ -98,8 +81,8 @@
                             Style="{ThemeResource TitleLargeTextBlockStyle}"
                             TextAlignment="Center" />
                         <TextBlock
+                            x:Name="CountdownHint"
                             Style="{StaticResource QuietTextStyle}"
-                            Text="Hold your pose"
                             TextAlignment="Center" />
                     </StackPanel>
                     <InfoBar
@@ -121,7 +104,7 @@
                         Title="Neutral pose saved"
                         Margin="0,8,0,0"
                         IsClosable="False"
-                        Message="This is only a demo. You will do it once more when the camera is connected."
+                        Message="Unslouch is checking your posture now."
                         Severity="Success">
                         <InfoBar.ActionButton>
                             <Button
@@ -130,6 +113,12 @@
                                 Content="Open Now" />
                         </InfoBar.ActionButton>
                     </InfoBar>
+                    <InfoBar
+                        x:Name="ProblemMessage"
+                        Title="Your neutral pose was not saved"
+                        Margin="0,8,0,0"
+                        IsClosable="False"
+                        Severity="Warning" />
                     <InfoBar
                         x:Name="SaveFailedMessage"
                         Title="Your setup could not be saved"

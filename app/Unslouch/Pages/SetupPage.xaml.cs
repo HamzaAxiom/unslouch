@@ -14,8 +14,7 @@ public sealed partial class SetupPage : Page
     // Two columns need this much width at normal text size.
     private const double WideWidth = 600;
 
-    private readonly FakePostureSource _source = App.Posture;
-    private readonly SetupSettings _settings = SetupSettings.Load();
+    private readonly PostureSource _source = App.Posture;
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
     private readonly double _textScale = new UISettings().TextScaleFactor;
     private int _count;
@@ -34,7 +33,14 @@ public sealed partial class SetupPage : Page
 
     protected override async void OnNavigatedTo(NavigationEventArgs e) => await FindCamerasAsync();
 
-    protected override void OnNavigatedFrom(NavigationEventArgs e) => _timer.Stop();
+    protected override void OnNavigatedFrom(NavigationEventArgs e)
+    {
+        _timer.Stop();
+        if (!_source.IsPaused && !_source.Setup.IsDone)
+        {
+            _source.Pause(); // you left without finishing, so the camera goes off again
+        }
+    }
 
     /// <summary>Only reads the names. It does not turn a camera on.</summary>
     private async Task FindCamerasAsync()
@@ -44,7 +50,7 @@ public sealed partial class SetupPage : Page
         List<Camera> cameras = found.Select(device => new Camera(device.Id, device.Name)).ToList();
 
         CameraBox.ItemsSource = cameras;
-        CameraBox.SelectedItem = cameras.Find(camera => camera.Id == _settings.CameraId) ?? cameras.FirstOrDefault();
+        CameraBox.SelectedItem = cameras.Find(camera => camera.Id == _source.Setup.CameraId) ?? cameras.FirstOrDefault();
         CameraBox.PlaceholderText = "No camera";
         CameraBox.IsEnabled = cameras.Count > 0;
         StartButton.IsEnabled = cameras.Count > 0;
@@ -56,7 +62,9 @@ public sealed partial class SetupPage : Page
     {
         if (_ready)
         {
-            Save();
+            ShowCountdown(false);
+            SavedMessage.IsOpen = false;
+            UseChosenCamera();
         }
     }
 
@@ -69,27 +77,52 @@ public sealed partial class SetupPage : Page
         }
         _count = CountFrom;
         SavedMessage.IsOpen = false;
+        ProblemMessage.IsOpen = false;
+        UseChosenCamera();
+        if (_source.IsPaused)
+        {
+            _source.Start();
+        }
         ShowCountdown(true);
     }
 
-    private void CountDown()
+    private async void CountDown()
     {
-        _count--;
+        PostureStatus status = _source.Status;
+        if (status.State is PostureState.Failed or PostureState.Paused)
+        {
+            ShowCountdown(false);
+            ShowProblem(status.Detail);
+            return;
+        }
+        if (status.State == PostureState.Starting)
+        {
+            return; // the countdown starts when the camera does
+        }
         if (_count > 0)
         {
+            CountdownHint.Text = "Hold your pose";
             CountdownText.Text = _count.ToString();
+            _count--;
             return;
         }
         ShowCountdown(false);
 
-        if (_source.IsPaused)
+        StartButton.IsEnabled = false;
+        bool saved = await _source.SetNeutralAsync();
+        StartButton.IsEnabled = true;
+        SavedMessage.IsOpen = saved;
+        SaveFailedMessage.IsOpen = !_source.IsSetupSaved;
+        if (!saved)
         {
-            _source.Start(); // a pose can only be measured while the camera is on
+            ShowProblem(PostureStatus.NoPerson.Detail);
         }
-        _source.SetNeutral();
-        _settings.IsDone = true;
-        SavedMessage.IsOpen = true;
-        Save();
+    }
+
+    private void ShowProblem(string message)
+    {
+        ProblemMessage.Message = message;
+        ProblemMessage.IsOpen = true;
     }
 
     private void ShowCountdown(bool running)
@@ -102,15 +135,16 @@ public sealed partial class SetupPage : Page
         {
             _timer.Stop();
         }
-        CountdownText.Text = _count.ToString();
+        CountdownText.Text = "";
+        CountdownHint.Text = "Turning on the camera";
         Countdown.Visibility = running ? Visibility.Visible : Visibility.Collapsed;
         StartText.Text = running ? "Cancel" : $"Start {CountFrom}-second countdown";
     }
 
-    private void Save()
+    private void UseChosenCamera()
     {
-        _settings.CameraId = (CameraBox.SelectedItem as Camera)?.Id;
-        SaveFailedMessage.IsOpen = !_settings.Save();
+        _source.UseCamera((CameraBox.SelectedItem as Camera)?.Id);
+        SaveFailedMessage.IsOpen = !_source.IsSetupSaved;
     }
 
     private async void LookAgainButton_Click(object sender, RoutedEventArgs e) => await FindCamerasAsync();

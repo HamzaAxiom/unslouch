@@ -12,7 +12,7 @@ public sealed partial class NowPage : Page
     // Two columns need this much width at normal text size.
     private const double WideWidth = 520;
 
-    private readonly FakePostureSource _source = App.Posture;
+    private readonly PostureSource _source = App.Posture;
     private readonly double _textScale = new UISettings().TextScaleFactor;
 
     public NowPage()
@@ -35,7 +35,7 @@ public sealed partial class NowPage : Page
     private void Refresh()
     {
         PauseButton.Content = _source.IsPaused ? "Resume" : "Pause";
-        NeutralButton.IsEnabled = !_source.IsPaused;
+        NeutralButton.IsEnabled = _source.Status.State is PostureState.Checking or PostureState.NoNeutral;
 
         DaySummary today = App.History.Summarize(DateOnly.FromDateTime(DateTime.Now));
         GoodTimeText.Text = TimeText.Duration(today.SittingWell);
@@ -45,18 +45,8 @@ public sealed partial class NowPage : Page
         RemindersText.Text = today.Reminders.ToString();
         NotSavingMessage.IsOpen = !App.History.IsSaving;
 
-        if (_source.IsPaused)
-        {
-            Show("Paused", "Your posture is not being checked", PausedIcon);
-            return;
-        }
-
-        PostureReading reading = _source.Latest;
-        bool good = reading.Active.Count == 0;
-        Show(
-            reading.Describe(),
-            $"Held for {TimeText.Duration(reading.Duration)}",
-            good ? GoodIcon : WarningIcon);
+        PostureStatus status = _source.Status;
+        Show(status.Title, status.Detail, status.IsGood ? GoodIcon : status.IsBad ? WarningIcon : PausedIcon);
     }
 
     private void Show(string status, string detail, UIElement visibleIcon)
@@ -74,7 +64,8 @@ public sealed partial class NowPage : Page
         }
     }
 
-    private void NeutralButton_Click(object sender, RoutedEventArgs e) => _source.SetNeutral();
+    private async void NeutralButton_Click(object sender, RoutedEventArgs e) =>
+        NeutralFailedMessage.IsOpen = !await _source.SetNeutralAsync();
 
     private void PauseButton_Click(object sender, RoutedEventArgs e) => _source.TogglePause();
 }

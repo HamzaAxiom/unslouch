@@ -21,7 +21,7 @@
                 <KeyboardAccelerator Key="Escape" Invoked="Escape_Invoked" />
             </StackPanel.KeyboardAccelerators>
 
-            <TextBlock Style="{StaticResource QuietTextStyle}" Text="Unslouch · Made-up demo data" />
+            <TextBlock Style="{StaticResource QuietTextStyle}" Text="Unslouch" />
 
             <Border Padding="16" Style="{StaticResource CardStyle}">
                 <StackPanel Spacing="4">
@@ -50,7 +50,10 @@
                                 Glyph="&#xE769;" />
                         </Grid>
                     </Grid>
-                    <TextBlock x:Name="DetailText" Style="{StaticResource QuietTextStyle}" />
+                    <TextBlock
+                        x:Name="DetailText"
+                        Style="{StaticResource QuietTextStyle}"
+                        TextWrapping="Wrap" />
                     <TextBlock x:Name="TodayText" TextWrapping="Wrap" />
                 </StackPanel>
             </Border>

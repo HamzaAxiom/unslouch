@@ -31,10 +31,6 @@
                         Style="{StaticResource QuietTextStyle}"
                         Text="Unslouch · Screen break"
                         TextAlignment="Center" />
-                    <TextBlock
-                        Style="{StaticResource QuietTextStyle}"
-                        Text="Made-up demo data"
-                        TextAlignment="Center" />
                 </StackPanel>
 
                 <TextBlock

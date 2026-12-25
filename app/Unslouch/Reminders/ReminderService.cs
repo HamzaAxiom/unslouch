@@ -11,7 +11,7 @@ public sealed class ReminderService : IDisposable
 {
     private static readonly TimeSpan PauseLength = TimeSpan.FromMinutes(30);
 
-    private readonly FakePostureSource _source;
+    private readonly PostureSource _source;
     private readonly HistoryRecorder _history;
     private readonly ReminderTimer _timer = new();
     private readonly Chime _chime = new();
@@ -29,7 +29,7 @@ public sealed class ReminderService : IDisposable
 
     public event Action? PauseChanged;
 
-    public ReminderService(FakePostureSource source, HistoryRecorder history)
+    public ReminderService(PostureSource source, HistoryRecorder history)
     {
         _source = source;
         _history = history;
@@ -81,13 +81,12 @@ public sealed class ReminderService : IDisposable
         {
             ResumeReminders();
         }
-        if (_source.IsPaused || PausedUntil is not null)
+        if (_source.Status.Reading is not { } reading || PausedUntil is not null)
         {
             _timer.Reset();
             return;
         }
 
-        PostureReading reading = _source.Latest;
         Reminder due = _timer.Update(
             reading.Active.Count > 0, _clock.Elapsed, TimeOnly.FromDateTime(DateTime.Now), Settings);
 
@@ -145,7 +144,6 @@ public sealed class ReminderService : IDisposable
         AppNotification notification = new AppNotificationBuilder()
             .AddText(title)
             .AddText(message)
-            .SetAttributionText("Made-up demo data")
             .MuteAudio()
             .BuildNotification();
         // Same tag every time, so a new reminder replaces the old one.

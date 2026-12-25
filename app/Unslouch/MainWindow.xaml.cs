@@ -18,7 +18,7 @@ public sealed partial class MainWindow : Window
         SetTitleBar(AppTitleBar);
 
         Root.Loaded += (_, _) => SetWindowSize(width: 1100, height: 720);
-        Menu.SelectedItem = SetupSettings.Load().IsDone ? NowItem : SetupItem;
+        Menu.SelectedItem = App.Posture.Setup.IsDone ? NowItem : SetupItem;
     }
 
     // The menu button lives in the title bar, so it never covers the page.
