@@ -1,4 +1,6 @@
-"""Show the webcam with a live BlazePose skeleton and a few posture numbers.
+"""Show the webcam with a live BlazePose skeleton and posture numbers.
+
+After you set your neutral pose, it also shows what the trained model thinks.
 
     python service/read_pose.py
 
@@ -13,7 +15,9 @@ import cv2
 import mediapipe as mp
 import numpy as np
 
-from posture import MODEL, MODEL_URL, P, measure, median, visible
+from posture import (
+    MODEL, MODEL_URL, POSTURE_MODEL, P, PostureModel, measure, median, visible,
+)
 
 vision = mp.tasks.vision
 
@@ -55,8 +59,22 @@ def draw_skeleton(frame, landmarks) -> None:
             cv2.circle(frame, pixel[p], 4, (0, 100, 255), -1)
 
 
+def prediction_lines(model: PostureModel | None, now, neutral) -> list[str]:
+    if model is None:
+        return ["No trained model yet. Run training/train.py"]
+    if neutral is None:
+        return ["Sit normally, then press N to see the postures"]
+    lines = [f"Model (trained on {model.photos} photos):"]
+    for name, chance in model.predict(now, neutral).items():
+        title = name.replace("_", " ").capitalize()
+        lines.append(f"  {title}: {'YES' if chance >= 0.5 else 'no'}  ({chance:.0%})")
+    return lines
+
+
 def draw_panel(view, lines: list[str]) -> np.ndarray:
     """Put the text beside the video so it never covers the person."""
+    scale = 720 / view.shape[0]
+    view = cv2.resize(view, None, fx=scale, fy=scale)
     panel = np.full((view.shape[0], 520, 3), 30, np.uint8)
     for i, text in enumerate(lines):
         cv2.putText(panel, text, (12, 32 + i * 30), cv2.FONT_HERSHEY_SIMPLEX, 0.5,
@@ -72,6 +90,8 @@ def main() -> None:
     args = parser.parse_args()
     if not MODEL.exists():
         raise SystemExit(f"Model missing. Download {MODEL_URL}\nto {MODEL}")
+
+    model = PostureModel() if POSTURE_MODEL.exists() else None
 
     cap = cv2.VideoCapture(args.camera, cv2.CAP_DSHOW if os.name == "nt" else cv2.CAP_ANY)
     if not cap.isOpened():
@@ -124,9 +144,10 @@ def main() -> None:
                         if neutral:
                             text += f"   change {now[name] - neutral[name]:+.{digits}f}"
                         lines.append(text)
+                    lines += ["", *prediction_lines(model, now, neutral)]
                 else:
                     lines.append("Head and both shoulders must be visible")
-                lines += ["", "Neutral set" if neutral else "Sit normally, then press N", "N = neutral   Q = quit"]
+                lines += ["", "Neutral set" if neutral else "Neutral not set", "N = neutral   Q = quit"]
 
                 # Mirror the picture only; measurements use the original frame.
                 cv2.imshow("Unslouch pose", draw_panel(cv2.flip(frame, 1), lines))

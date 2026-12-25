@@ -25,7 +25,7 @@ Shows the webcam with a BlazePose skeleton and posture numbers. Runs entirely on
 .venv\Scripts\python service\read_pose.py
 ```
 
-Sit normally and press `N` to set your neutral pose. `Q` quits.
+Sit normally and press `N` to set your neutral pose. `Q` quits. Once the neutral pose is set and you have trained a model, it also shows the chance of each posture.
 
 ## Automatic labeling
 
