@@ -92,6 +92,13 @@ Runs alongside Track A and is also for learning WinUI.
 5. Switch to the real service
 6. Later: daily history chart
 
+## Known problems
+
+- **Neck pushed forward (`forward_head`) is the posture that matters most, and Gemma often fails on it.** Seen in the first labeling tests on 2026-12-25. Fix later. Ideas to try:
+  - Compare the measured BlazePose numbers with the neutral pose. With only the neck forward, the face should get bigger while the shoulders stay the same width.
+  - Collect photos with only the neck forward. So far it only appears together with leaning in and slouching.
+  - Let the person correct a wrong label instead of only rejecting it, so these photos are kept.
+
 ## Finish line
 
 The app runs for a full day, catches real slouching, and is not annoying enough to turn off.
