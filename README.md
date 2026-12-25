@@ -29,19 +29,23 @@ Sit normally and press `N` to set your neutral pose. `Q` quits.
 
 ## Automatic labeling
 
-Takes webcam photos and asks a Gemma vision model, running on a llama.cpp server, to label the posture in each one.
+Takes a webcam photo when you press `Space` and asks a Gemma vision model, running on a llama.cpp server, to label the posture in it. You accept or reject each one.
 
 ```powershell
 .venv\Scripts\python training\auto_label.py --server http://HOST:8080
 ```
 
-Press `N` first to save your neutral pose, because Gemma compares every photo with it. Then `Space` starts or pauses and `Q` quits.
+Press `N` first to save your neutral pose, because Gemma compares every photo with it. Then:
 
-For each posture, Gemma gives its evidence, an answer, how severe it is and how sure it is. These labels are suggestions and need checking.
+- `Space` freezes the picture and asks Gemma, which takes some seconds.
+- `A` accepts and saves the photo with its labels. `R` rejects it, and nothing is saved.
+- `Q` quits.
+
+For each posture you see Gemma's answer, how severe it is, how sure it is and why.
 
 ## Privacy
 
-Photos and labels are saved in `data/`, which git ignores. The labeling tool sends photos to the server address you give it, so use one you trust.
+Your neutral photo and the photos you accept are saved with their labels in `data/`, which git ignores. The labeling tool sends every photo you take to the server address you give it, so use one you trust.
 
 The Windows app saves posture names and times, never images, in `%LOCALAPPDATA%\Unslouch`. Nothing is sent anywhere. While the app uses made-up data, that history goes to `history-demo.db`, which the app first fills with 30 made-up days.
 
