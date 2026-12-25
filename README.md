@@ -2,7 +2,7 @@
 
 A Windows app that will use your laptop's front webcam to notice when you have been sitting badly for a while, and remind you.
 
-**Status:** early development. The live pose view and the labeling tool work. Posture detection, reminders and the Windows app are not built yet. See [PLAN.md](PLAN.md).
+**Status:** early development. The live pose view, the labeling tool and most of the Windows app work, but the app still shows made-up postures. Posture detection is not built yet. See [PLAN.md](PLAN.md).
 
 Unslouch is not a medical tool.
 
@@ -50,3 +50,5 @@ Early version with made-up posture data. Needs the .NET 10 SDK.
 ```powershell
 dotnet run --project app\Unslouch
 ```
+
+Closing the window hides the app in the tray, next to the clock. Click its icon for your status, or right-click it to quit. Quit before building again, because Windows locks the file of a running app.

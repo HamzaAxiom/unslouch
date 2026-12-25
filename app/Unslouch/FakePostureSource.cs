@@ -46,6 +46,18 @@ public class FakePostureSource
         Changed?.Invoke();
     }
 
+    public void TogglePause()
+    {
+        if (IsPaused)
+        {
+            Start();
+        }
+        else
+        {
+            Pause();
+        }
+    }
+
     /// <summary>Pretends the current pose is now neutral, by restarting the loop.</summary>
     public void SetNeutral()
     {

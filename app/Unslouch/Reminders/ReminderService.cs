@@ -35,6 +35,10 @@ public sealed class ReminderService : IDisposable
 
     public void TestNotification() => ShowNotification("Test notification", "This is how a reminder looks.");
 
+    /// <summary>Explains where the app went after you close its window.</summary>
+    public void ShowStillRunning() => ShowNotification(
+        "Unslouch is still running", "Find it next to the clock. Right-click its icon to quit.");
+
     public Task TestBeepAsync() => _chime.PlayAsync(Settings.BeepVolume);
 
     public void Dispose()

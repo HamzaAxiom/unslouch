@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Unslouch.Tray.TrayPopup"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Unslouch status">
+
+    <Window.SystemBackdrop>
+        <DesktopAcrylicBackdrop />
+    </Window.SystemBackdrop>
+
+    <ScrollViewer>
+        <!-- The code sets the width, and makes the window as tall as this panel -->
+        <StackPanel
+            x:Name="Body"
+            Padding="16"
+            VerticalAlignment="Top"
+            SizeChanged="Body_SizeChanged"
+            Spacing="12">
+            <StackPanel.KeyboardAccelerators>
+                <KeyboardAccelerator Key="Escape" Invoked="Escape_Invoked" />
+            </StackPanel.KeyboardAccelerators>
+
+            <TextBlock Style="{StaticResource QuietTextStyle}" Text="Unslouch · Made-up demo data" />
+
+            <Border Padding="16" Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="4">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            x:Name="StatusText"
+                            Style="{ThemeResource SubtitleTextBlockStyle}"
+                            TextWrapping="Wrap" />
+                        <!-- Only one of these three icons is visible at a time -->
+                        <Grid Grid.Column="1" VerticalAlignment="Center">
+                            <FontIcon
+                                x:Name="GoodIcon"
+                                Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                                Glyph="&#xE73E;" />
+                            <FontIcon
+                                x:Name="WarningIcon"
+                                Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                Glyph="&#xE7BA;" />
+                            <FontIcon
+                                x:Name="PausedIcon"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Glyph="&#xE769;" />
+                        </Grid>
+                    </Grid>
+                    <TextBlock x:Name="DetailText" Style="{StaticResource QuietTextStyle}" />
+                    <TextBlock x:Name="TodayText" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="3*" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    x:Name="PauseButton"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Click="PauseButton_Click" />
+                <Button
+                    x:Name="OpenButton"
+                    Grid.Column="1"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Click="OpenButton_Click"
+                    Content="Open Unslouch"
+                    Style="{ThemeResource AccentButtonStyle}" />
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

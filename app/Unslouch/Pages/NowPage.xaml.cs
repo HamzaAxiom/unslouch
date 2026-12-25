@@ -76,15 +76,5 @@ public sealed partial class NowPage : Page
 
     private void NeutralButton_Click(object sender, RoutedEventArgs e) => _source.SetNeutral();
 
-    private void PauseButton_Click(object sender, RoutedEventArgs e)
-    {
-        if (_source.IsPaused)
-        {
-            _source.Start();
-        }
-        else
-        {
-            _source.Pause();
-        }
-    }
+    private void PauseButton_Click(object sender, RoutedEventArgs e) => _source.TogglePause();
 }
