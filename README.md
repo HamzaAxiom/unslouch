@@ -43,6 +43,16 @@ Press `N` first to save your neutral pose, because Gemma compares every photo wi
 
 For each posture you see Gemma's answer, how severe it is, how sure it is and why.
 
+## Training
+
+Trains one small LightGBM model per posture on the photos you accepted, and saves them in `models/posture.json`. Run it again whenever you have more photos.
+
+```powershell
+.venv\Scripts\python training\train.py
+```
+
+It hides each photo in turn, trains on the others and shows how often the answer was right. With only a few photos, the model is just a demo.
+
 ## Privacy
 
 Your neutral photo and the photos you accept are saved with their labels in `data/`, which git ignores. The labeling tool sends every photo you take to the server address you give it, so use one you trust.

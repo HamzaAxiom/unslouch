@@ -5,24 +5,17 @@
 Keys: N = set neutral pose (sit normally first), Q = quit
 """
 import argparse
-import math
 import os
 import time
 from collections import deque
-from pathlib import Path
 
 import cv2
 import mediapipe as mp
 import numpy as np
 
-vision = mp.tasks.vision
-P = vision.PoseLandmark
+from posture import MODEL, MODEL_URL, P, measure, median, visible
 
-MODEL = Path(__file__).parents[1] / "models" / "pose_landmarker_full.task"
-MODEL_URL = (
-    "https://storage.googleapis.com/mediapipe-models/pose_landmarker/"
-    "pose_landmarker_full/float16/latest/pose_landmarker_full.task"
-)
+vision = mp.tasks.vision
 
 # name: (text on screen, decimals). Lengths are in shoulder widths unless noted,
 # so they stay the same when the whole body moves nearer or further away.
@@ -49,47 +42,6 @@ LINES = [
     (P.LEFT_HIP, P.RIGHT_HIP),
 ]
 POINTS = sorted({int(p) for line in LINES for p in line} | {int(P.NOSE)})
-NEEDED = (P.NOSE, P.LEFT_EAR, P.RIGHT_EAR, P.LEFT_SHOULDER, P.RIGHT_SHOULDER)
-MIN_VISIBILITY = 0.5
-
-
-def visible(point) -> bool:
-    inside = 0 <= point.x <= 1 and 0 <= point.y <= 1
-    return inside and point.visibility >= MIN_VISIBILITY
-
-
-def measure(landmarks, world, width: int, height: int) -> dict[str, float] | None:
-    """Posture numbers for one frame, or None if head or shoulders are not visible."""
-    if not all(visible(landmarks[p]) for p in NEEDED):
-        return None
-    nose, l_ear, r_ear, l_sh, r_sh = (
-        np.array([landmarks[p].x * width, landmarks[p].y * height]) for p in NEEDED
-    )
-    shoulder_width = float(np.linalg.norm(l_sh - r_sh))
-    if shoulder_width < 1:
-        return None
-    ears, shoulders = (l_ear + r_ear) / 2, (l_sh + r_sh) / 2
-
-    def tilt(left, right) -> float:
-        # Positive = the person's own left side is lower.
-        return math.degrees(math.atan2(left[1] - right[1], left[0] - right[0]))
-
-    shoulder_z = (world[P.LEFT_SHOULDER].z + world[P.RIGHT_SHOULDER].z) / 2
-    ear_z = (world[P.LEFT_EAR].z + world[P.RIGHT_EAR].z) / 2
-    return {
-        "shoulder_tilt": tilt(l_sh, r_sh),
-        "head_tilt": tilt(l_ear, r_ear),
-        "head_side": float(nose[0] - shoulders[0]) / shoulder_width,
-        "head_height": float(shoulders[1] - ears[1]) / shoulder_width,
-        "face_ratio": float(np.linalg.norm(l_ear - r_ear)) / shoulder_width,
-        "head_depth": (shoulder_z - ear_z) * 100,  # smaller z is nearer the camera
-        "shoulder_width": shoulder_width / width * 100,
-        "shoulder_drop": float(shoulders[1]) / height * 100,
-    }
-
-
-def median(samples) -> dict[str, float]:
-    return {name: float(np.median([s[name] for s in samples])) for name in MEASURES}
 
 
 def draw_skeleton(frame, landmarks) -> None:
