@@ -9,6 +9,8 @@ namespace Unslouch.Reminders;
 /// <summary>Watches the posture data, and shows the notification, chime or screen break when due.</summary>
 public sealed class ReminderService : IDisposable
 {
+    private const int Locked = 1; // from SHQueryUserNotificationState, also a screen saver
+
     private static readonly TimeSpan PauseLength = TimeSpan.FromMinutes(30);
 
     private readonly PostureSource _source;
@@ -86,6 +88,14 @@ public sealed class ReminderService : IDisposable
             _timer.Reset();
             return;
         }
+        // Afterwards the seconds start again from zero, so nothing pops up right after a call.
+        // An open screen break is full-screen too, but must not count as an app.
+        if (Settings.DoNotInterrupt && reading.Active.Count > 0 && _break is null
+            && (IsFullScreenAppOpen() || Microphone.IsInUse()))
+        {
+            _timer.Reset();
+            return;
+        }
 
         Reminder due = _timer.Update(
             reading.Active.Count > 0, _clock.Elapsed, TimeOnly.FromDateTime(DateTime.Now), Settings);
@@ -100,7 +110,7 @@ public sealed class ReminderService : IDisposable
             _ = _chime.PlayAsync(Settings.BeepVolume);
             _history.AddReminder(Reminder.Beep, DateTimeOffset.Now);
         }
-        if (due.HasFlag(Reminder.ScreenBreak) && !IsScreenBusy())
+        if (due.HasFlag(Reminder.ScreenBreak) && ReadScreenState() != Locked)
         {
             ShowScreenBreak();
             _history.AddReminder(Reminder.ScreenBreak, DateTimeOffset.Now);
@@ -113,12 +123,10 @@ public sealed class ReminderService : IDisposable
         PauseChanged?.Invoke();
     }
 
-    /// <summary>True for a locked screen, a full-screen video or game, or a presentation.</summary>
-    private static bool IsScreenBusy()
-    {
-        const int lastBusyState = 4; // 1 to 4 are the busy ones
-        return SHQueryUserNotificationState(out int state) == 0 && state <= lastBusyState;
-    }
+    /// <summary>A full-screen video or game, or a presentation.</summary>
+    private static bool IsFullScreenAppOpen() => ReadScreenState() is 2 or 3 or 4;
+
+    private static int ReadScreenState() => SHQueryUserNotificationState(out int state) == 0 ? state : 0;
 
     private void RegisterForNotifications()
     {

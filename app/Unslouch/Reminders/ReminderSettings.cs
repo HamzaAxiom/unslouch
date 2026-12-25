@@ -19,6 +19,9 @@ public class ReminderSettings
     /// <summary>Counted from the moment the beep is due.</summary>
     public int BreakExtraSeconds { get; set; } = 60;
 
+    /// <summary>No reminders during calls and full-screen apps.</summary>
+    public bool DoNotInterrupt { get; set; } = true;
+
     public bool QuietHoursOn { get; set; }
     public TimeOnly QuietFrom { get; set; } = new(20, 0);
     public TimeOnly QuietTo { get; set; } = new(8, 0);

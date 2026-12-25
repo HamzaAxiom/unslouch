@@ -193,6 +193,28 @@
                         TimeChanged="TimePicker_TimeChanged" />
                 </StackPanel>
             </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock
+                            Style="{ThemeResource BodyStrongTextBlockStyle}"
+                            Text="Do not interrupt during calls or full-screen apps"
+                            TextWrapping="Wrap" />
+                        <TextBlock Style="{StaticResource QuietTextStyle}" Text="No reminders while a program uses your microphone or fills the screen. Your posture is still recorded." />
+                    </StackPanel>
+                    <ToggleSwitch
+                        x:Name="InterruptSwitch"
+                        Grid.Column="1"
+                        AutomationProperties.Name="Do not interrupt during calls or full-screen apps"
+                        Style="{StaticResource PlainSwitchStyle}"
+                        Toggled="Switch_Toggled" />
+                </Grid>
+            </Border>
         </StackPanel>
     </ScrollViewer>
 </Page>

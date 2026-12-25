@@ -31,6 +31,7 @@ public sealed partial class RemindersPage : Page
         VolumeSlider.Value = settings.BeepVolume;
         BreakSwitch.IsOn = settings.BreakOn;
         BreakSecondsBox.Value = settings.BreakExtraSeconds;
+        InterruptSwitch.IsOn = settings.DoNotInterrupt;
         QuietSwitch.IsOn = settings.QuietHoursOn;
         QuietFromPicker.Time = settings.QuietFrom.ToTimeSpan();
         QuietToPicker.Time = settings.QuietTo.ToTimeSpan();
@@ -86,6 +87,7 @@ public sealed partial class RemindersPage : Page
         settings.BeepVolume = (int)VolumeSlider.Value;
         settings.BreakOn = BreakSwitch.IsOn;
         settings.BreakExtraSeconds = (int)BreakSecondsBox.Value;
+        settings.DoNotInterrupt = InterruptSwitch.IsOn;
         settings.QuietHoursOn = QuietSwitch.IsOn;
         settings.QuietFrom = TimeOnly.FromTimeSpan(QuietFromPicker.Time);
         settings.QuietTo = TimeOnly.FromTimeSpan(QuietToPicker.Time);
