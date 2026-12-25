@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Navigation;
 using Unslouch.Reminders;
 
 namespace Unslouch.Pages;
@@ -18,7 +19,7 @@ public sealed partial class RemindersPage : Page
         InitializeComponent();
 
         ReminderSettings settings = _reminders.Settings;
-        foreach (NumberBox box in new[] { NotificationSecondsBox, BeepSecondsBox })
+        foreach (NumberBox box in new[] { NotificationSecondsBox, BeepSecondsBox, BreakSecondsBox })
         {
             box.Minimum = ReminderSettings.MinSeconds;
             box.Maximum = ReminderSettings.MaxSeconds;
@@ -28,13 +29,22 @@ public sealed partial class RemindersPage : Page
         BeepSwitch.IsOn = settings.BeepOn;
         BeepSecondsBox.Value = settings.BeepExtraSeconds;
         VolumeSlider.Value = settings.BeepVolume;
+        BreakSwitch.IsOn = settings.BreakOn;
+        BreakSecondsBox.Value = settings.BreakExtraSeconds;
         QuietSwitch.IsOn = settings.QuietHoursOn;
         QuietFromPicker.Time = settings.QuietFrom.ToTimeSpan();
         QuietToPicker.Time = settings.QuietTo.ToTimeSpan();
 
         _ready = true;
+    }
+
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        _reminders.PauseChanged += UpdateControls;
         UpdateControls();
     }
+
+    protected override void OnNavigatedFrom(NavigationEventArgs e) => _reminders.PauseChanged -= UpdateControls;
 
     private void Switch_Toggled(object sender, RoutedEventArgs e) => Apply();
 
@@ -57,6 +67,10 @@ public sealed partial class RemindersPage : Page
 
     private async void TestBeepButton_Click(object sender, RoutedEventArgs e) => await _reminders.TestBeepAsync();
 
+    private void TestBreakButton_Click(object sender, RoutedEventArgs e) => _reminders.ShowScreenBreak();
+
+    private void ResumeButton_Click(object sender, RoutedEventArgs e) => _reminders.ResumeReminders();
+
     /// <summary>Copies the controls into the settings and saves them.</summary>
     private void Apply()
     {
@@ -70,6 +84,8 @@ public sealed partial class RemindersPage : Page
         settings.BeepOn = BeepSwitch.IsOn;
         settings.BeepExtraSeconds = (int)BeepSecondsBox.Value;
         settings.BeepVolume = (int)VolumeSlider.Value;
+        settings.BreakOn = BreakSwitch.IsOn;
+        settings.BreakExtraSeconds = (int)BreakSecondsBox.Value;
         settings.QuietHoursOn = QuietSwitch.IsOn;
         settings.QuietFrom = TimeOnly.FromTimeSpan(QuietFromPicker.Time);
         settings.QuietTo = TimeOnly.FromTimeSpan(QuietToPicker.Time);
@@ -83,10 +99,16 @@ public sealed partial class RemindersPage : Page
         ReminderSettings settings = _reminders.Settings;
         BlockedMessage.IsOpen = !_reminders.CanNotify;
         TestNotificationButton.IsEnabled = _reminders.CanNotify;
+        PausedMessage.IsOpen = _reminders.PausedUntil is not null;
+        PausedMessage.Title = $"Reminders are paused until {_reminders.PausedUntil:t}";
         BeepSecondsBox.IsEnabled = settings.BeepOn;
+        BreakSecondsBox.IsEnabled = settings.BreakOn;
         QuietFromPicker.IsEnabled = settings.QuietHoursOn;
         QuietToPicker.IsEnabled = settings.QuietHoursOn;
-        BeepSummary.Text =
-            $"Plays a soft chime after {settings.NotificationSeconds + settings.BeepExtraSeconds} seconds of bad posture in total";
+        int beepAfter = settings.NotificationSeconds + settings.BeepExtraSeconds;
+        BeepSummary.Text = $"Plays a soft chime after {beepAfter} seconds of bad posture in total";
+        BreakSummary.Text =
+            $"Covers the screen after {beepAfter + settings.BreakExtraSeconds} seconds of bad posture in total, "
+            + "until you sit well for 5 seconds. You can always skip it.";
     }
 }

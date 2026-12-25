@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Unslouch.Reminders.ScreenBreak"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Unslouch.Controls"
+    Title="Unslouch screen break">
+
+    <!-- Always dark, so a bright screen does not flash at you -->
+    <Grid
+        Background="#0E0E0E"
+        KeyboardAcceleratorPlacementMode="Hidden"
+        RequestedTheme="Dark">
+        <Grid.KeyboardAccelerators>
+            <KeyboardAccelerator Key="Escape" Invoked="Escape_Invoked" />
+        </Grid.KeyboardAccelerators>
+
+        <!-- It takes the keyboard focus, so typing when the break starts cannot press a button -->
+        <ScrollViewer
+            x:Name="Scroller"
+            IsTabStop="True"
+            Loaded="Scroller_Loaded"
+            UseSystemFocusVisuals="False">
+            <StackPanel
+                Padding="24"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="24">
+                <StackPanel>
+                    <TextBlock
+                        Style="{StaticResource QuietTextStyle}"
+                        Text="Unslouch · Screen break"
+                        TextAlignment="Center" />
+                    <TextBlock
+                        Style="{StaticResource QuietTextStyle}"
+                        Text="Made-up demo data"
+                        TextAlignment="Center" />
+                </StackPanel>
+
+                <TextBlock
+                    AutomationProperties.HeadingLevel="Level1"
+                    Style="{ThemeResource TitleLargeTextBlockStyle}"
+                    Text="Sit back to continue"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+
+                <!-- The ring fills up while you sit well -->
+                <Grid
+                    x:Name="RingArea"
+                    Width="236"
+                    Height="236">
+                    <Ellipse Stroke="#484848" StrokeThickness="6" />
+                    <Ellipse
+                        x:Name="Ring"
+                        RenderTransformOrigin="0.5,0.5"
+                        Stroke="{ThemeResource SystemFillColorSuccessBrush}"
+                        StrokeThickness="6">
+                        <!-- Circles are drawn from the right side. This starts it at the top. -->
+                        <Ellipse.RenderTransform>
+                            <RotateTransform Angle="-90" />
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                    <controls:PoseFigure x:Name="GoodFigure" Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                    <controls:PoseFigure x:Name="WarningFigure" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                </Grid>
+
+                <StackPanel Spacing="4">
+                    <TextBlock
+                        x:Name="StatusText"
+                        AutomationProperties.LiveSetting="Polite"
+                        Style="{ThemeResource SubtitleTextBlockStyle}"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        x:Name="DetailText"
+                        Style="{StaticResource QuietTextStyle}"
+                        TextAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="8">
+                    <Button x:Name="SkipButton" Click="SkipButton_Click" Content="Skip" />
+                    <Button x:Name="PauseButton" Click="PauseButton_Click" Content="Pause reminders for 30 minutes" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

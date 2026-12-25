@@ -16,6 +16,11 @@ public class ReminderSettings
     public int BeepExtraSeconds { get; set; } = 30;
     public int BeepVolume { get; set; } = 45;
 
+    /// <summary>Off unless you choose it, because it covers the whole screen.</summary>
+    public bool BreakOn { get; set; }
+    /// <summary>Counted from the moment the beep is due.</summary>
+    public int BreakExtraSeconds { get; set; } = 60;
+
     public bool QuietHoursOn { get; set; }
     public TimeOnly QuietFrom { get; set; } = new(20, 0);
     public TimeOnly QuietTo { get; set; } = new(8, 0);
@@ -39,6 +44,7 @@ public class ReminderSettings
         }
         settings.NotificationSeconds = Math.Clamp(settings.NotificationSeconds, MinSeconds, MaxSeconds);
         settings.BeepExtraSeconds = Math.Clamp(settings.BeepExtraSeconds, MinSeconds, MaxSeconds);
+        settings.BreakExtraSeconds = Math.Clamp(settings.BreakExtraSeconds, MinSeconds, MaxSeconds);
         settings.BeepVolume = Math.Clamp(settings.BeepVolume, 0, 100);
         return settings;
     }

@@ -15,7 +15,7 @@ public class FakePostureSource
         ([], 5),
         ([Posture.LateralLean, Posture.ShoulderAsymmetry], 8),
         ([Posture.SlouchingDown], 8),
-        ([Posture.ForwardTorsoLean], 100), // long enough to trigger the reminders
+        ([Posture.ForwardTorsoLean], 170), // long enough to trigger all reminders
     ];
 
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };

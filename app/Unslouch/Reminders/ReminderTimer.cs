@@ -6,6 +6,7 @@ public enum Reminder
     None = 0,
     Notification = 1,
     Beep = 2,
+    ScreenBreak = 4,
 }
 
 /// <summary>
@@ -55,6 +56,11 @@ public class ReminderTimer
         if (settings.BeepOn && held >= settings.NotificationSeconds + settings.BeepExtraSeconds)
         {
             due |= Reminder.Beep;
+        }
+        if (settings.BreakOn
+            && held >= settings.NotificationSeconds + settings.BeepExtraSeconds + settings.BreakExtraSeconds)
+        {
+            due |= Reminder.ScreenBreak;
         }
 
         Reminder fresh = due & ~_given;

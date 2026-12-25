@@ -36,7 +36,7 @@ public sealed class HistoryStore : IDisposable
                 CREATE TABLE IF NOT EXISTS reminders (
                     id    INTEGER PRIMARY KEY,
                     at_ms INTEGER NOT NULL,
-                    kind  TEXT NOT NULL         -- Notification or Beep
+                    kind  TEXT NOT NULL         -- Notification, Beep or ScreenBreak
                 );
                 CREATE INDEX IF NOT EXISTS reminders_by_time ON reminders (at_ms);
                 PRAGMA user_version = 1;        -- raise this if the tables ever change
@@ -91,7 +91,7 @@ public sealed class HistoryStore : IDisposable
         return segments;
     }
 
-    /// <summary>Counts notifications only, because a beep belongs to the notification before it.</summary>
+    /// <summary>Counts notifications only, because a beep or screen break belongs to the notification before it.</summary>
     public int CountReminders(DateTimeOffset from, DateTimeOffset to)
     {
         using SqliteCommand query = Query(

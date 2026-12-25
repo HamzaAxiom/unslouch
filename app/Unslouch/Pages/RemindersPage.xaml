@@ -38,6 +38,17 @@
                     Message="Turn them on for Unslouch in Windows Settings, under System &gt; Notifications."
                     Severity="Warning" />
                 <InfoBar
+                    x:Name="PausedMessage"
+                    IsClosable="False"
+                    Severity="Informational">
+                    <InfoBar.ActionButton>
+                        <Button
+                            x:Name="ResumeButton"
+                            Click="ResumeButton_Click"
+                            Content="Resume now" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
+                <InfoBar
                     x:Name="SaveFailedMessage"
                     Title="Your changes could not be saved"
                     IsClosable="False"
@@ -117,6 +128,40 @@
                         x:Name="TestBeepButton"
                         Click="TestBeepButton_Click"
                         Content="Test beep" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="Screen break" />
+                            <TextBlock x:Name="BreakSummary" Style="{StaticResource QuietTextStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch
+                            x:Name="BreakSwitch"
+                            Grid.Column="1"
+                            AutomationProperties.Name="Screen break"
+                            Style="{StaticResource PlainSwitchStyle}"
+                            Toggled="Switch_Toggled" />
+                    </Grid>
+                    <TextBlock Text="Extra seconds to wait after the beep" TextWrapping="Wrap" />
+                    <NumberBox
+                        x:Name="BreakSecondsBox"
+                        MinWidth="200"
+                        HorizontalAlignment="Left"
+                        AutomationProperties.Name="Extra seconds before the screen break"
+                        SmallChange="5"
+                        SpinButtonPlacementMode="Inline"
+                        ValueChanged="NumberBox_ValueChanged" />
+                    <Button
+                        x:Name="TestBreakButton"
+                        Click="TestBreakButton_Click"
+                        Content="Test screen break" />
                 </StackPanel>
             </Border>
 
