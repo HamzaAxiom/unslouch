@@ -36,24 +36,25 @@ Two programs on the same laptop:
 | Python service | C# / WinUI 3 app |
 |---|---|
 | Owns the webcam | Window, tray icon, settings |
-| BlazePose, features, classifier | Shows current posture and live preview |
-| Decides when posture has been bad for too long | Shows the Windows notification |
-| Saves history | Starts and stops the Python service |
+| BlazePose, features, model | Shows current posture and live preview |
+| Tells the app which postures it sees | Decides when posture has been bad for too long, and reminds you |
+| Saves nothing | Saves history and the neutral pose |
+| | Starts and stops the Python service |
 
-They communicate through FastAPI: a WebSocket for live posture updates, and normal requests for actions such as "set neutral pose" and "pause".
+They communicate over one WebSocket: posture updates and preview pictures one way, and commands such as "set neutral pose" and "stop" the other way.
 
 Rules:
 
 1. The service is a hidden background process started by the app, not a real Windows Service. Windows Services run outside the desktop session, which makes webcam access unreliable.
 2. Only Python touches the camera. Preview images are sent only while the window is open.
-3. The service listens on `127.0.0.1` only.
+3. The service listens on `127.0.0.1` only, and asks for a secret that only the app knows. Otherwise any web page could read your posture.
 4. Training and live use share the same feature code.
 
 ### Folders
 
 ```
 unslouch/
-├── service/     # live Python code: camera, pose, features, API
+├── service/     # live Python code: camera, pose, features, service
 ├── training/    # recording, plots, training
 ├── app/         # C# WinUI 3 app
 ├── data/        # recordings, never committed
@@ -69,7 +70,7 @@ unslouch/
 | 3. Can we see it? | Plot the features for each pose | We know which labels are detectable from the front |
 | 4. Simple rules | Thresholds relative to the neutral pose | We have a baseline score on an unseen session |
 | 5. LightGBM | Record more sessions, then train | It clearly beats the rules. Otherwise keep the rules. |
-| 6. Service | Reminder timing, history and FastAPI around the detector | It runs reliably in the background |
+| 6. Service | A small background program around the detector | It runs reliably in the background |
 
 **Phase 3 is the main decision point.** If `forward_head` and `forward_torso_lean` look the same from the front, merge them into one label before building a larger dataset.
 

@@ -3,3 +3,5 @@ mediapipe
 numpy
 requests
 lightgbm
+websockets
+cv2-enumerate-cameras
